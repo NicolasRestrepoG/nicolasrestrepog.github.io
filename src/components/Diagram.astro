@@ -42,13 +42,15 @@ const toPoints = (pts: [number, number][]) => pts.map(([x, y]) => `${x},${y}`).j
       {boxes.map((b) => {
         const h = b.h ?? HEIGHT;
         const cx = b.x + b.w / 2;
+        const subs = b.sub ? [b.sub].flat() : [];
+        const titleY = b.y + h / 2 + 5 - subs.length * 8;
         return (
           <g>
             <rect x={b.x} y={b.y} width={b.w} height={h} rx="4" class:list={["d-box", { "is-accent": b.accent }]} />
-            <text x={cx} y={b.sub ? b.y + h / 2 - 3 : b.y + h / 2 + 5} text-anchor="middle" class="d-title">{b.title}</text>
-            {b.sub && (
-              <text x={cx} y={b.y + h / 2 + 14} text-anchor="middle" class="d-sub">{b.sub}</text>
-            )}
+            <text x={cx} y={titleY} text-anchor="middle" class="d-title">{b.title}</text>
+            {subs.map((line, i) => (
+              <text x={cx} y={titleY + 17 + i * 14} text-anchor="middle" class="d-sub">{line}</text>
+            ))}
           </g>
         );
       })}

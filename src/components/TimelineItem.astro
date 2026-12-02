@@ -19,9 +19,11 @@ const { org, place, role, dates, mode, body, href } = Astro.props.item;
       {org}{place && <span class="font-normal text-muted">, {place}</span>}
     </h3>
     <p class="font-sans text-[0.9375rem] text-muted">{role}</p>
-    <p class="mt-2">
-      {body}
-      {href && <> <a href={url(href)} class="whitespace-nowrap">More →</a></>}
-    </p>
+    {body && (
+      <p class="mt-2">
+        {body}
+        {href && <> <a href={url(href)} class="whitespace-nowrap">More →</a></>}
+      </p>
+    )}
   </div>
 </li>

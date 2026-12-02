@@ -1,106 +1,154 @@
 ---
 title: BeatHub OS
-summary: One operating system for six live entertainment companies, bringing the group's data, ML and AI tools to every employee.
-outcome: 140+ users across finance, operations, sales, marketing, talent buying, IT and the C-suite. Launched July 2026.
+summary: The platform the seven companies of the BeatHub Entertainment Group use to make decisions.
+outcome: Eight live modules, 140+ monthly active users. Launched group-wide in July 2026.
 status: Live
 role: Architect & technical lead
 dates: Aug 2025 – present
-stack: [Angular, NestJS, TypeScript, SQL, Microsoft Entra ID, CatBoost]
+stack: [Angular, NestJS, TypeScript, SQL, Microsoft Entra ID]
 featured: true
 order: 1
 ---
 
 import RoleBlock from "../../components/RoleBlock.astro";
 import MetricCallout from "../../components/MetricCallout.astro";
+import MetricGroup from "../../components/MetricGroup.astro";
 import Diagram from "../../components/Diagram.astro";
 import Entry from "../../components/Entry.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
 import { beathubOs, lens } from "../../data/diagrams";
 
 ## Problem
 
-BeatHub Entertainment is a group of six live entertainment companies in Colombia, including Movistar Arena Bogotá and Tuboleta. People at every level and in every area of those companies needed one simple way to use the group's data, ML models and AI tools, without having to know any of them were there.
+BeatHub Entertainment is seven companies, Colombia's leading live-entertainment group: ticketing with Tuboleta, concert promotion, venues including Movistar Arena Bogotá and Davi Arena Medellín, food & beverage, and technical production. Employees at every level, from the C-suite to operations, needed one simple way to use the group's data, ML models and AI tools.
+
+BeatHub OS is the platform the seven companies of the BeatHub Entertainment Group use to make decisions, from building an event's business model to forecasting its sales. Today it has eight live modules and 140+ monthly active users. They work across finance, operations, the C-suite, marketing, sales, promoting, talent buying and IT.
 
 ## My role
 
+I designed BeatHub OS and lead its development.
+
 <RoleBlock>
-- **Architected** the system: the full architecture, the data model, and every integration between frontend, backend and services.
-- **Specified** each feature with pseudocode and HTML prototypes, designed with input from the people who would use it.
-- **Reviewed and debugged** code with the developer, who wrote most of the implementation.
-- **Decided** when each feature was ready to ship.
+- **Designed** the full architecture, the data model and every integration between frontend, backend, services, the data warehouse and external APIs.
+- **Specified** features with pseudocode and HTML prototypes, and designed them with input from the stakeholders who use them.
+- **Reviewed and debugged** code with the developer, who wrote most of the implementation (I wrote about 10%).
+- **Decide** when each feature is ready to roll out.
 </RoleBlock>
 
 ## How it works
 
-Everything is TypeScript: an Angular frontend and a NestJS backend. Data is split between an operational database and per-app databases, and the app databases feed the group's data warehouse. Sign-in goes through Microsoft Entra ID with 2FA. Notification and signals services run alongside the API, an admin console keeps a full audit trail, and the system integrates with the warehouse and with external APIs.
+Angular and NestJS, all TypeScript. SQL is split into an operational database and app-data databases that feed the data warehouse. Sign-in is Microsoft Entra ID single sign-on with 2FA. Notification and signals services run alongside the API, and an admin console tracks every feature, user and action. The platform integrates with the data warehouse and external APIs. Users are assigned to companies, and features are granted per user.
 
 <Diagram {...beathubOs} />
 
+### Timeline
+
+- **Jun 2023 – Jun 2024:** App Center prototype (C#/.NET, embedded BI dashboards plus a legal contracts app), built during my Tuboleta internship.
+- **Aug 2025:** pilot with focus groups and limited features.
+- **July 2026:** launched group-wide.
+
+### What almost stopped it
+
+Once I led a division, every new project landed on my desk and BeatHub OS slowed down. Instead of chasing time I didn't have, I documented and prototyped a six-month vision for our engineer and set up fixed weekly reviews. He kept building, and BeatHub OS launched group-wide in July 2026.
+
 ## Outcome
 
-<MetricCallout value="140+" label="users" condition="six companies · finance, operations, C-suite, marketing, sales, promoting, talent buying, IT and more" />
+<MetricGroup
+  metrics={[
+    { value: "8", label: "live modules" },
+    { value: "140+", label: "monthly active users" },
+  ]}
+  condition="seven companies · finance, operations, C-suite, marketing, sales, promoting, talent buying, IT"
+/>
 
-Pilot from August 2025, full launch in July 2026.
+<h3 id="lens">BeatHub Lens <StatusBadge status="Live" /></h3>
 
-## Case study: BeatHub Lens
+BeatHub Lens forecasts ticket sales with 13% MAPE 30 to 120 days before an event.
 
-Two clicks run a CatBoost model that forecasts an event's final ticket sales and revenue. It works for events already on sale and for simulated ones still being planned.
+In two clicks, Lens forecasts an event's ticket sales, average ticket price (and so revenue) and a sales curve per seating section, for a simulated event or one already on sale. It pulls the data from the warehouse automatically. For events on sale, it compares a no-sales baseline curve with a sales-adjusted curve, and an LLM interprets the difference into recommended actions on a dashboard.
 
-The model draws on historical sales and sales behavior, macroeconomic indicators, artist signals from Spotify and Chartmetric, and industry data from Pollstar and PULEP. The result is shown on a dashboard with an AI analysis and recommended actions. The complexity stays hidden by design.
+**Model.** CatBoost, chosen because it handles temporal structure and categorical variables well. Features include historical sales and sales behavior, macroeconomic indicators, artist signals (Spotify, Chartmetric) and industry data.
 
 <MetricCallout value="~13%" label="MAPE" condition="~10 events held out after June 2026 · trained on all earlier events · averaged over forecasts made 120 to 30 days before each event" />
 
-Evaluation continues as new events close.
+Error is lower on simulations than on events already on sale. Evaluation continues as new events close.
 
-**My role.** I directed the data science team's build: mapped the features, sources and preprocessing; reviewed the model-selection proposals; and supervised implementation, code review, tuning and deployment. Lens depends on BeatHub Events, Project Genesis, the ML project and the OS itself.
+**In use.** Lens informs pricing, capacity and extra-date decisions. For Morat's 2026 run in Bogotá, the plan was ~15 concerts (~150,000 tickets); Lens forecast ~60,000. The run was cut to 6 dates, and all 6 sold out, the last on the day of the show.
+
+**My role.** I directed the Center for Data Excellence's data science team: mapped features, sources and preprocessing; reviewed model-selection proposals; supervised implementation, code review, tuning and deployment.
+
+**Limitation, and why it matters to me.** Lens only works for concerts. A model built for concerts doesn't transfer reliably to theater, festivals or sports, so each new event type needs its own model. That is the domain-shift problem my [ALPR experiment](/projects/alpr) studies in a cleaner setting.
 
 <Diagram {...lens} />
 
-{/* TODO: screenshot */}
+{/* TODO: synthetic Lens screenshot (optional) */}
 
-## Modules
+<h3 id="facepass">FacePass <StatusBadge status="Pilot" /></h3>
 
-<Entry title="Bidsheets" status="Live">
-  The business model for each event. Budget execution syncs in real time with SAP and ticketing, and ML/AI forecasts budget compliance and the final outcome.
+Tuboleta FacePass lets fans enter venues with their face instead of a ticket. I designed the integrations behind it and the BeatHub OS module that monitors it: three pilots, 1,000+ fans, under 3 seconds per entry. The one part I could not open was the vendor's facial recognition model, so my next step is building my own.
+
+<MetricGroup
+  metrics={[
+    { value: "3", label: "pilots" },
+    { value: "1,000+", label: "fans" },
+    { value: "<3 s", label: "per entry" },
+  ]}
+  condition="stadiums in Bogotá, Cali and Ibagué · opt-in only"
+/>
+
+**How it works.** A ticket purchase triggers a webhook carrying the ticket and its current holder, which flows to access control, then to a face/ID registry, then to gate devices that match faces locally. Matching on the device, instead of in the cloud, was the key design decision, because cloud services charge per validation. Fans enroll through a web app with biometric onboarding, and a QR code works as a fallback on the same turnstile.
+
+**Pilots.** Stadiums in Bogotá, Cali and Ibagué. Opt-in only, with regular ticket access always available, and compliant with Colombian data-protection law.
+
+**What I learned.** Read errors fell from about 5% to 1–2% across the pilots, but recognition still fails in darkness and with hats or scarves. A black-box vendor model meant I could see those failures but not fix them.
+
+<h3 id="beathub-ai">BeatHub AI <StatusBadge status="Beta" /></h3>
+
+A multi-agent decision assistant inside BeatHub OS. I lead its design and development. Its agents query the data warehouse, the group's ML models, third-party APIs and the web to help users make decisions faster.
+
+Our initial architecture allowed agents to collaborate freely, but its answers weren't consistent enough. So we replaced collaboration with coded handoffs and fixed prompts. We sacrificed scalability for reliability. Every new area needs more code between agents, which makes the system harder to extend and maintain.
+
+It is in a controlled beta with the data team, with no usage numbers or results yet. This is the second question I want to study: can agents learn to coordinate and check each other's work, so reliability lives inside the system rather than in code around it?
+
+### Other modules
+
+<Entry level={4} title="Bidsheets" status="Live">
+  Each event's business model. Budget execution syncs with the finance and ticketing systems, and ML/AI forecasts budget compliance and outcome.
 </Entry>
-<Entry title="Risk Manager" status="Beta" meta="focus group">
+<Entry level={4} title="Events" status="Live">
+  One shared event code across all companies, so no event is duplicated.
+</Entry>
+<Entry level={4} title="Analytics" status="Live">
+  Embedded dashboards with access control.
+</Entry>
+<Entry level={4} title="Admin" status="Live">
+  User, company and feature permissions with a full audit trail.
+</Entry>
+<Entry level={4} title="Risk Manager" status="Beta">
   Uses AI and sales data to profile an event's audience, predict risk inside and outside the venue, and recommend mitigations.
 </Entry>
-<Entry title="FacePass" status="Pilot" meta="2 pilots · 700+ attendees">
-  Biometric access control where your face becomes your ticket. Opt-in, with regular ticket access always available, and compliant with Colombian data-protection law. I designed the integrations between the vendor systems; FacePass monitors performance in real time.
-</Entry>
-<Entry title="BeatHub AI" status="Beta">
-  A multi-agent assistant with business context, warehouse data, ML models and tools for each business area.
-  {/* TODO: agent coordination */}
-</Entry>
-<Entry title="Liquidador" status="In approval">
-  Promoter settlements. Designed, waiting for approval.
+<Entry level={4} title="Liquidador" status="In approval">
+  A portal where promoters see their real-time settlement per event and request payments, with approval flows.
 </Entry>
 
-Also part of the OS: **Events**, a shared event code across companies with no duplicates and no bottleneck; **Analytics**, embedded dashboards with access control; and **Admin**, with a full audit trail.
+### Other work at BeatHub
 
-## Other work at BeatHub
-
-<Entry title="Project Genesis" meta="project director">
-  A ground-up rebuild of the group's data warehouse, moving from Azure to AWS, for data that is real-time, reliable, scalable, low-maintenance and wider in scope. I defined and approved all standards (best practices, security, retention), make the final design decisions, and lead the external consulting team. We are now integrating the first real-time sources.
+<Entry level={4} title="Project Genesis" status="In progress">
+  I direct the ground-up rebuild of the group's data warehouse, migrating from Azure to AWS for real-time, reliable, scalable data covering every company. It uses a medallion architecture with an extra source-agnostic layer where every metric is calculated once to a group-wide standard. I make the final design decisions, defined and approved the standards (best practices, security, retention), and manage a five-person outside engineering team. Currently integrating the first real-time sources.
 </Entry>
-<Entry title="Praxis partnership" status="In negotiation">
-  A cross-company initiative in which BeatHub staff would capture real-world work video for Praxis, a US company training humanoid robots.
+<Entry level={4} title="Cashless, credentials and access-control business line" status="Live">
+  I structured a joint venture with a Spanish technology group for cashless payments, staff credentials and access control. It grew from about 12 events in 2025 to more than 50 in 2026, run by a 3-person product team from two operating bases that serve events across Colombia.
 </Entry>
-<Entry title="Live entertainment calendar" status="Prototype">
-  I wrote the orchestrator around a Claude Managed Agent that compiles Colombia's live events and enriches them with Spotify and Chartmetric data. After Cloudflare started blocking requests, I moved it to a tiered source architecture.
+<Entry level={4} title="ML roadmap">
+  A seven-phase roadmap I designed, from customer segmentation through demand, booking and sales dynamics to dynamic pricing. Lens is in production; customer and seating-section clustering are being built.
 </Entry>
-<Entry title="Business automation">
-  Make flows that turn Slack forms into SAP purchase orders, and run promoter onboarding from HubSpot through SAGRILAFT compliance into SAP.
+<Entry level={4} title="Business automation">
+  Make flows that create SAP purchase orders from Slack forms with approvals, and onboard promoters from HubSpot through compliance checks into SAP.
 </Entry>
-<Entry title="BeatHub SuperApp" status="In design">
-  One fan-facing app for tickets, the in-venue experience, food, services and wayfinding.
-</Entry>
-<Entry title="Ticket management system" status="Designed & shelved">
-  Fully designed, concept approved and quoted with an external firm. Shelved when the existing vendor offered improvements and lower fees.
+<Entry level={4} title="Praxis partnership" meta="[TODO: confirm status]">
+  A cross-company initiative in which BeatHub staff would record real-world work video for Praxis, a US company that produces training data for humanoid robots.
 </Entry>
 
-## What's next
+## What I'd do next
 
-Lens keeps being evaluated as more events close. Genesis is bringing in its first real-time sources, Liquidador is waiting for approval, and the SuperApp is in design.
-
-{/* TODO: what I'd do differently */}
+Make Lens work across event types without a new model each time, and make BeatHub AI's agents reliable without the hand-written code between them.

@@ -6,9 +6,7 @@ import ProjectRow from "../components/ProjectRow.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import SkillGroup from "../components/SkillGroup.astro";
-import InterestItem from "../components/InterestItem.astro";
 import { site, intro } from "../data/site";
-import { interests } from "../data/interests";
 import { experience } from "../data/experience";
 import { skills } from "../data/skills";
 import { moreProjects } from "../data/more-projects";
@@ -32,18 +30,12 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
     </div>
   </section>
 
-  <Section id="interests" label="Interests" index="01">
-    <div class="grid gap-8 md:grid-cols-2 md:gap-10">
-      {interests.map((i) => <InterestItem {...i} />)}
-    </div>
-  </Section>
-
-  <Section id="projects" label="Selected work" index="02">
+  <Section id="projects" label="Selected work" index="01">
     <div>
       {featured.map((p, i) => <ProjectRow project={p} index={i + 1} />)}
     </div>
 
-    <h3 class="label mt-12 mb-4">Also</h3>
+    <h3 class="label mt-12 mb-4">More projects</h3>
     <ul class="space-y-5">
       {moreProjects.map((p) => (
         <li>
@@ -58,19 +50,19 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
     </ul>
   </Section>
 
-  <Section id="experience" label="Experience" index="03">
+  <Section id="experience" label="Experience" index="02">
     <ol>
       {experience.map((item) => <TimelineItem item={item} />)}
     </ol>
   </Section>
 
-  <Section id="skills" label="Skills" index="04">
+  <Section id="skills" label="Skills" index="03">
     <dl>
       {skills.map((g) => <SkillGroup group={g} />)}
     </dl>
   </Section>
 
-  <Section id="contact" label="Contact" index="05">
+  <Section id="contact" label="Contact" index="04">
     <p class="max-w-[60ch]">
       The best way to reach me is by email at <a href={`mailto:${site.email}`}>{site.email}</a>.
     </p>

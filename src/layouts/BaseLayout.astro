@@ -97,7 +97,8 @@ const year = new Date().getFullYear();
       <div class="mono flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-muted">
         <span>© {year} {site.name}</span>
         <span>
-          <a href={`mailto:${site.email}`}>Email</a> · <a href={site.github}>GitHub</a> · <a href={site.linkedin}>LinkedIn</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin}>LinkedIn</a> · <a href={site.github}>GitHub</a>
+          {hasCv && <> · <a href={url("/cv.pdf")}>CV</a></>}
         </span>
       </div>
     </footer>

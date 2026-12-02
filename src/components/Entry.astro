@@ -7,16 +7,18 @@ interface Props {
   status?: Status;
   meta?: string;
   href?: string;
+  level?: 3 | 4;
 }
 
-const { title, status, meta, href } = Astro.props;
+const { title, status, meta, href, level = 3 } = Astro.props;
+const Heading = level === 4 ? "h4" : "h3";
 ---
 
 <div class="entry not-prose">
   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-    <h3 class="font-sans text-[1.0625rem] font-semibold">
+    <Heading class="font-sans text-[1.0625rem] font-semibold">
       {href ? <a href={href}>{title}</a> : title}
-    </h3>
+    </Heading>
     {status && <StatusBadge status={status} />}
     {meta && <span class="mono text-muted">{meta}</span>}
   </div>

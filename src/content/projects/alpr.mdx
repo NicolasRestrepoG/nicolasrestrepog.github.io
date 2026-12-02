@@ -1,15 +1,15 @@
 ---
-title: ALPR for Colombian plates
-summary: A CNN built from scratch, trained on Chinese plates (CCPD) and adapted to Colombian ones. A cross-country domain-shift problem.
-outcome: In progress. First baseline due mid-November 2026; code is public.
+title: Colombian License Plate Recognition (ALPR)
+summary: "A domain-shift experiment: a CNN plate recognizer trained on Chinese plates, tested on Colombian ones."
+outcome: Baseline evaluation in progress.
 status: In progress
 role: Sole developer
-dates: "[Start date] – present"
-stack: [Python, PyTorch]
+dates: Aug 2026 – present
+stack: [Python, PyTorch, CNN]
 featured: true
 order: 2
 sources:
-  - label: "CCPD dataset and code (MIT license)"
+  - label: "CCPD repository"
     url: https://github.com/detectRecog/CCPD
   - label: "Xu et al., “Towards End-to-End License Plate Detection and Recognition: A Large Dataset and Baseline,” ECCV 2018"
     url: https://openaccess.thecvf.com/content_ECCV_2018/papers/Zhenbo_Xu_Towards_End-to-End_License_ECCV_2018_paper.pdf
@@ -18,50 +18,51 @@ sources:
 import Diagram from "../../components/Diagram.astro";
 import { alpr } from "../../data/diagrams";
 
-{/* TODO: repo link */}
+{/* TODO: add `repo:` to the frontmatter once the repo URL is confirmed (and "Code public." to the outcome) */}
 
 ## Problem
 
-Automatic license plate recognition works well where there is a lot of labeled data. Colombia isn't one of those places. The large public datasets are Chinese, and Colombian plates differ in characters, format and the municipality name printed on the plate.
+Colombia has few large, high-quality labeled datasets. Many models used here are trained on data from somewhere else. Can models trained on scarce and foreign data still perform in Colombia, even in transportation?
 
-The first version is deliberately narrow: front plates, private cars, standard plates.
+### Why this experiment
 
-## Why a CNN from scratch
+At BeatHub, a forecasting model built for concerts doesn't transfer to theater or sports, but event types differ in too many ways at once to study why. License plates are a cleaner version of the same problem: the task stays fixed while the data distribution changes.
 
-Building the network myself, instead of fine-tuning an off-the-shelf detector, means I control every layer and can see exactly where performance drops when the data changes.
+## My role
 
-## Domain-shift setup
+Sole developer: I write all the code, including the CNN recognizer.
 
-- **Source:** China. CCPD, a large labeled dataset.
-- **Target:** Colombia. Public Roboflow datasets plus my own images, all small.
+## How it works
 
-Detection is expected to transfer. Recognition has to adapt to a different character set and format with very little data. The question I'm working on is how much transfers at each stage, and what it takes to close the gap.
+Training a CNN-based plate recognizer on Chinese license plates and testing it on Colombian diplomatic, motorcycle, public, and private plates. The experiment measures how much plate-level accuracy decreases on each plate type, and how much adaptation methods recover.
+
+- Character recognition uses a CNN I wrote from scratch, not off-the-shelf OCR. V0 uses a third-party plate detector; my own detector comes next.
+- DIVIPOLA (DANE's official municipality codes) validates the municipality name printed on Colombian plates.
+- Colombian evaluation data: public Roboflow Universe sets ("placas colombianas ITM", "placas colombianas", "Proyecto Placas") plus a small set of my own.
 
 <Diagram {...alpr} />
 
-## DIVIPOLA validation
-
-Colombian plates print the registering municipality. I check the recognized name against DIVIPOLA, DANE's official list of municipality codes, so a misread name gets flagged.
-
-## Data
+### Data and licenses
 
 <div class="table-wrap">
 
-| Dataset | Domain | How it's used |
+| Dataset | Role | License / note |
 |---|---|---|
-| CCPD | China (source) | Training. MIT license, cited below. |
-| Roboflow: "placas colombianas ITM" | Colombia (target) | Adaptation and evaluation |
-| Roboflow: "placas colombianas" | Colombia (target) | Adaptation and evaluation |
-| Roboflow: "Proyecto Placas" | Colombia (target) | Adaptation and evaluation |
-| Own images | Colombia (target) | Evaluation only. Not published; code and metrics only. |
-| DIVIPOLA (DANE) | Municipality codes | Validation, not training |
+| CCPD | Source (China) | MIT license; cite Xu et al., ECCV 2018 |
+| Roboflow "placas colombianas ITM", "placas colombianas", "Proyecto Placas" | Target (Colombia) | License set by each uploader [TODO: confirm each] |
+| Own images | Target (Colombia) | Personal data; not published |
+| DIVIPOLA (DANE) | Municipality validation | Public reference |
 
 </div>
 
-{/* TODO: Roboflow licenses */}
+No raw Colombian plate images are shown here.
 
-## Status and milestones
+## Status
 
-- **By Nov 15, 2026:** baseline numbers for (1) source-trained detection on Colombian plates and (2) recognition after adaptation.
+Baseline evaluation in progress. No results yet.
 
-Results will be posted here with sample sizes and conditions as they come in.
+{/* RESULTS: add when baseline is ready */}
+
+## What I'd do next
+
+Baseline per plate type, then adaptation methods, then my own plate detector.

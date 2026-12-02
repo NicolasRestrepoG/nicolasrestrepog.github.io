@@ -1,0 +1,43 @@
+---
+title: MedID
+summary: A patient-owned medical record that works across Colombian healthcare providers.
+outcome: Working prototype; building a showcase MVP.
+status: Prototype
+role: Designer & developer # TODO: confirm wording
+dates: 2026 – present
+stack: [React, React Native / Expo, NestJS]
+featured: true
+order: 3
+---
+
+import Diagram from "../../components/Diagram.astro";
+import { medid } from "../../data/diagrams";
+
+## Problem
+
+In Colombia, a patient's medical data is scattered across providers, and switching provider often means starting over. MedID is built on one principle: a patient's medical history belongs to the patient, not the hospital.
+
+## My role
+
+Co-designed with Salma Mestre, a medical student, and Oscar Gómez, a regional manager at a Colombian health provider.
+
+I was building a feature that let doctors open records without explicit consent, until Salma pointed out that nothing proved the doctor was the patient's. Now the patient gives the doctor a one-time code. I wouldn't have seen that risk alone.
+
+## How it works
+
+- One record that follows the patient across providers, with views for every role: patient, doctor, pharmacist, receptionist, auditor and provider.
+- Built around existing workflows: what a doctor already enters syncs to the patient's app in real time, with no extra steps.
+- The patient shares their history with a doctor through a one-time code.
+- React web apps, a React Native/Expo mobile app and NestJS microservices, on top of an AI agent layer, a data layer, an integrations layer (providers, hospital systems, third-party APIs) and an async layer for audit and sync.
+
+<Diagram {...medid} />
+
+{/* TODO: synthetic screenshots (optional) */}
+
+## Status
+
+Working prototype; adding features to build a showcase MVP. Shown here: design and architecture only.
+
+## What I'd do next
+
+Find a provider that pilots it with real users.

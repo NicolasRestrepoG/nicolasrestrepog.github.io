@@ -2,13 +2,18 @@ import type { Status } from "../lib/status";
 
 export const moreProjects: { title: string; status?: Status; meta?: string; body: string }[] = [
   {
-    title: "AI equities trader",
+    title: "Project Markowitz",
     status: "In progress",
-    body: "Daily signals with roughly 21-day holds, backtested from 1990 against the S&P 500 over multiple windows longer than two years. Results go up once the backtest is done, with max drawdown and how survivorship and look-ahead bias were handled.",
+    body: "A multi-agent system I'm building to trade stocks and ETFs autonomously through my own brokerage account, over 14–21-day holding periods. Currently in training. No results yet.",
+  },
+  {
+    title: "Live entertainment calendar",
+    status: "Prototype",
+    body: "I wrote the orchestrator around a Claude Managed Agent that compiles Colombia's live events daily and enriches them with Spotify and Chartmetric data. After Cloudflare blocked direct scraping, I moved it to a tiered source architecture (internal data → official APIs → partner agreements → managed scraping).",
   },
   {
     title: "Pheko",
-    meta: "Boston University team project · Fall 2023",
-    body: "Mobile app connecting households with scrap collectors: route planning, digital payments and safety features, on Firebase. I was a team member and stepped in to lead development when the team hit difficulties.",
+    meta: "BU team project · Fall 2023",
+    body: "Mobile app connecting households with scrap collectors: route planning, digital payments and safety features (Firebase). I was a team member and stepped in to lead development.",
   },
 ];

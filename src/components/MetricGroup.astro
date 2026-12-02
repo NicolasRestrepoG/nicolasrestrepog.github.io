@@ -1,0 +1,20 @@
+---
+interface Props {
+  metrics: { value: string; label: string }[];
+  condition?: string;
+}
+
+const { metrics, condition } = Astro.props;
+---
+
+<div class="not-prose my-8 border-l-2 border-accent pl-5">
+  <dl class="flex flex-wrap gap-x-10 gap-y-4">
+    {metrics.map((m) => (
+      <div class="flex flex-col-reverse">
+        <dt class="font-sans font-medium">{m.label}</dt>
+        <dd class="font-sans text-4xl font-semibold tracking-tight">{m.value}</dd>
+      </div>
+    ))}
+  </dl>
+  {condition && <p class="mono mt-3 text-muted">{condition}</p>}
+</div>

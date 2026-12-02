@@ -4,32 +4,46 @@ export type Experience = {
   role: string;
   dates: string; // must match the CV exactly
   mode?: string;
-  body: string;
+  body?: string;
   href?: string;
 };
 
 export const experience: Experience[] = [
   {
     org: "BeatHub Entertainment",
-    place: "Colombia",
+    place: "Bogotá",
     role: "Product & Innovation Group Manager",
-    dates: "[Start date] – present", // TODO: exact start date, same as the CV
-    body: "Lead the Center for Data Excellence (data science, engineering, insights), integrations and automation, AI strategy and new technology business lines across the group's six companies. Architect of BeatHub OS; director of Project Genesis.",
+    dates: "Oct 2024 – Present",
+    body: "I created and lead the group's Product & Innovation division: a 13-person data and product team, including the 9-person Center for Data Excellence (data engineering, data science, analytics). I own the group's AI strategy, all system integrations and automation, and new technology business lines.",
     href: "/projects/beathub-os",
   },
   {
     org: "Tuboleta",
-    role: "Intern",
+    place: "part of BeatHub",
+    role: "Software Development Intern",
     dates: "Jun 2023 – Jun 2024",
-    mode: "Part-time, remote",
-    body: "Designed and coded an “app center” prototype in C#/.NET with embedded BI dashboards, and a contract-management app for the legal team. It became the seed of BeatHub OS.",
+    mode: "Part-time, alongside my final year at BU",
+    body: "Helped found the company's data analytics area, led a 5-person forecasting pilot that became the basis for BeatHub Lens, built the company's first automated data platform, and built App Center in C#/.NET, the prototype that grew into BeatHub OS.",
   },
   {
     org: "KPP Search",
     place: "London",
-    role: "Headhunter → built the candidate matching system",
-    dates: "Fall 2022 – 2023",
-    mode: "On-site in Fall 2022, then part-time, remote",
-    body: "Started out screening LinkedIn profiles by hand. Proposed a matching system to the CEO and built it alone, from design to delivery, on MongoDB. It matches every candidate against every open role, not only the one the recruiter has in mind, and was built to raise candidate reuse and cut screening time.",
+    role: "Freelance Software Engineer",
+    dates: "Jan 2023 – Jan 2024",
+    mode: "Remote",
+    body: "Designed and built the candidate–vacancy matching platform I had proposed as an intern (Angular, Node.js, MongoDB). It matches every candidate against every open role, not only the one a recruiter has in mind.",
+  },
+  {
+    org: "KPP Search",
+    place: "London",
+    role: "Search Intern",
+    dates: "Oct 2022 – Dec 2022",
+    mode: "On-site, study-abroad semester",
+    body: "Worked as a headhunter, found the bottlenecks in the recruiting process, and pitched an automation plan to the CEO, who hired me to build it.",
+  },
+  {
+    org: "Boston University",
+    role: "B.A. Computer Science, Minor in Business Administration & Management",
+    dates: "Class of 2024",
   },
 ];

@@ -7,7 +7,7 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     group: "Languages",
-    items: ["Python", "TypeScript / JavaScript", "C#", "SQL (T-SQL)"],
+    items: ["Python", "TypeScript / JavaScript", "C#", "SQL (T-SQL)", "Java", "Go", "OCaml"],
     links: [
       { label: "ALPR", href: "/projects/alpr" },
       { label: "BeatHub OS", href: "/projects/beathub-os" },
@@ -15,25 +15,29 @@ export const skills: SkillGroup[] = [
   },
   {
     group: "ML & AI",
-    items: ["PyTorch", "scikit-learn", "CatBoost", "Azure ML", "Azure AI Foundry", "AWS SageMaker", "AWS Bedrock", "Claude Managed Agents"],
+    items: ["PyTorch", "scikit-learn", "CatBoost", "Azure ML", "computer vision (CNNs, detection/OCR)", "multi-agent LLM systems", "Claude Managed Agents"],
     links: [
       { label: "ALPR", href: "/projects/alpr" },
-      { label: "BeatHub Lens", href: "/projects/beathub-os#case-study-beathub-lens" },
+      { label: "BeatHub Lens", href: "/projects/beathub-os#lens" },
+      { label: "BeatHub AI", href: "/projects/beathub-os#beathub-ai" },
     ],
   },
   {
-    group: "Data engineering",
-    items: ["Databricks", "PySpark", "Azure Data Factory", "AWS Glue", "AWS Athena", "MongoDB"],
+    group: "Data",
+    items: ["AWS", "Azure Data Factory", "Databricks", "Power BI", "SQL Server", "MongoDB"],
     links: [{ label: "Project Genesis", href: "/projects/beathub-os#other-work-at-beathub" }],
   },
   {
     group: "Applications",
-    items: ["Angular", "React", "React Native / Expo", "NestJS", ".NET Framework", "Firebase"],
-    links: [{ label: "BeatHub OS", href: "/projects/beathub-os" }],
+    items: ["Angular", "NestJS", "Node.js", "React", "React Native / Expo", ".NET", "Firebase"],
+    links: [
+      { label: "BeatHub OS", href: "/projects/beathub-os" },
+      { label: "MedID", href: "/projects/medid" },
+    ],
   },
   {
-    group: "Cloud & infrastructure",
-    items: ["Azure App Service", "Azure Functions", "AWS EC2", "AWS Lambda", "Microsoft Entra ID", "Git"],
+    group: "Cloud & identity",
+    items: ["AWS", "Azure", "Microsoft Entra ID", "Git"],
     links: [{ label: "BeatHub OS", href: "/projects/beathub-os" }],
   },
   {
@@ -42,7 +46,7 @@ export const skills: SkillGroup[] = [
     links: [{ label: "Business automation", href: "/projects/beathub-os#other-work-at-beathub" }],
   },
   {
-    group: "Coursework",
-    items: ["Go", "Java", "TensorFlow", "C", "OCaml", "MATLAB", "LaTeX"],
+    group: "Spoken languages",
+    items: ["Spanish (native)", "English (fluent)", "French (intermediate)"],
   },
 ];
