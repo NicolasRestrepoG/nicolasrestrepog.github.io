@@ -1,0 +1,28 @@
+---
+import type { SkillGroup } from "../data/skills";
+import { url } from "../lib/url";
+
+interface Props {
+  group: SkillGroup;
+}
+
+const { group, items, links } = Astro.props.group;
+---
+
+<div class="grid gap-x-6 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr]">
+  <dt class="font-sans text-[0.9375rem] font-semibold">{group}</dt>
+  <dd>
+    <span>{items.join(", ")}</span>
+    {links && links.length > 0 && (
+      <span class="mono mt-1 block text-muted">
+        used in{" "}
+        {links.map((l, i) => (
+          <>
+            {i > 0 && ", "}
+            <a href={url(l.href)}>{l.label}</a>
+          </>
+        ))}
+      </span>
+    )}
+  </dd>
+</div>

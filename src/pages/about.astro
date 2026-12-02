@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { background, talks, outside, reading, ideas } from "../data/about";
+---
+
+<BaseLayout title="About" description="Background, things I do outside work, books that shaped how I work, and ideas I keep coming back to.">
+  <header class="max-w-[64ch] pt-12 pb-12 md:pt-20 md:pb-16">
+    <h1 class="text-[2rem] tracking-tight md:text-[2.75rem]">About</h1>
+    <p class="mt-5 text-[1.0625rem] md:text-[1.1875rem]">
+      Where I've been, what I do when I'm not working, and the ideas I keep coming back to.
+    </p>
+  </header>
+
+  <Section id="background" label="Background" index="01">
+    <dl>
+      {background.map((b) => (
+        <div class="grid gap-x-6 border-t border-line py-3 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr]">
+          <dt class="font-sans font-semibold">{b.label}</dt>
+          <dd>{b.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <h3 class="label mt-10 mb-3">Talks</h3>
+    <dl>
+      {talks.map((t) => (
+        <div class="grid gap-x-6 sm:grid-cols-[13rem_1fr]">
+          <dt class="font-sans font-semibold">{t.label}</dt>
+          <dd>{t.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section id="outside-work" label="Outside work" index="02">
+    <div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {outside.map((o) => (
+        <div>
+          <h3 class="font-sans text-[1.0625rem] font-semibold">{o.title}</h3>
+          <p class="mt-1.5">{o.body}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="reading" label="Reading" index="03">
+    <ul class="space-y-6">
+      {reading.map((r) => (
+        <li class="max-w-[64ch]">
+          <h3 class="font-sans text-[1.0625rem] font-semibold">
+            <cite class="not-italic">{r.title}</cite>
+            <span class="font-normal text-muted"> — {r.author}</span>
+          </h3>
+          <p class="mt-1.5">{r.body}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="ideas" label="Ideas" index="04">
+    <p class="max-w-[64ch] font-sans text-lg font-medium tracking-tight">
+      Operating systems for things that don't have one yet.
+    </p>
+    <ol class="mt-6">
+      {ideas.map((idea, i) => (
+        <li class="grid grid-cols-[2rem_1fr] gap-x-3 border-t border-line py-4 first:border-t-0 sm:grid-cols-[2.5rem_1fr]">
+          <span class="mono pt-1 text-muted">{String(i + 1).padStart(2, "0")}</span>
+          <div class="max-w-[64ch]">
+            <h3 class="font-sans text-[1.0625rem] font-semibold">{idea.title}</h3>
+            <p class="mt-1">{idea.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+</BaseLayout>

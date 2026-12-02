@@ -1,0 +1,106 @@
+---
+title: BeatHub OS
+summary: One operating system for six live entertainment companies, bringing the group's data, ML and AI tools to every employee.
+outcome: 140+ users across finance, operations, sales, marketing, talent buying, IT and the C-suite. Launched July 2026.
+status: Live
+role: Architect & technical lead
+dates: Aug 2025 – present
+stack: [Angular, NestJS, TypeScript, SQL, Microsoft Entra ID, CatBoost]
+featured: true
+order: 1
+---
+
+import RoleBlock from "../../components/RoleBlock.astro";
+import MetricCallout from "../../components/MetricCallout.astro";
+import Diagram from "../../components/Diagram.astro";
+import Entry from "../../components/Entry.astro";
+import { beathubOs, lens } from "../../data/diagrams";
+
+## Problem
+
+BeatHub Entertainment is a group of six live entertainment companies in Colombia, including Movistar Arena Bogotá and Tuboleta. People at every level and in every area of those companies needed one simple way to use the group's data, ML models and AI tools, without having to know any of them were there.
+
+## My role
+
+<RoleBlock>
+- **Architected** the system: the full architecture, the data model, and every integration between frontend, backend and services.
+- **Specified** each feature with pseudocode and HTML prototypes, designed with input from the people who would use it.
+- **Reviewed and debugged** code with the developer, who wrote most of the implementation.
+- **Decided** when each feature was ready to ship.
+</RoleBlock>
+
+## How it works
+
+Everything is TypeScript: an Angular frontend and a NestJS backend. Data is split between an operational database and per-app databases, and the app databases feed the group's data warehouse. Sign-in goes through Microsoft Entra ID with 2FA. Notification and signals services run alongside the API, an admin console keeps a full audit trail, and the system integrates with the warehouse and with external APIs.
+
+<Diagram {...beathubOs} />
+
+## Outcome
+
+<MetricCallout value="140+" label="users" condition="six companies · finance, operations, C-suite, marketing, sales, promoting, talent buying, IT and more" />
+
+Pilot from August 2025, full launch in July 2026.
+
+## Case study: BeatHub Lens
+
+Two clicks run a CatBoost model that forecasts an event's final ticket sales and revenue. It works for events already on sale and for simulated ones still being planned.
+
+The model draws on historical sales and sales behavior, macroeconomic indicators, artist signals from Spotify and Chartmetric, and industry data from Pollstar and PULEP. The result is shown on a dashboard with an AI analysis and recommended actions. The complexity stays hidden by design.
+
+<MetricCallout value="~13%" label="MAPE" condition="~10 events held out after June 2026 · trained on all earlier events · averaged over forecasts made 120 to 30 days before each event" />
+
+Evaluation continues as new events close.
+
+**My role.** I directed the data science team's build: mapped the features, sources and preprocessing; reviewed the model-selection proposals; and supervised implementation, code review, tuning and deployment. Lens depends on BeatHub Events, Project Genesis, the ML project and the OS itself.
+
+<Diagram {...lens} />
+
+{/* TODO: screenshot */}
+
+## Modules
+
+<Entry title="Bidsheets" status="Live">
+  The business model for each event. Budget execution syncs in real time with SAP and ticketing, and ML/AI forecasts budget compliance and the final outcome.
+</Entry>
+<Entry title="Risk Manager" status="Beta" meta="focus group">
+  Uses AI and sales data to profile an event's audience, predict risk inside and outside the venue, and recommend mitigations.
+</Entry>
+<Entry title="FacePass" status="Pilot" meta="2 pilots · 700+ attendees">
+  Biometric access control where your face becomes your ticket. Opt-in, with regular ticket access always available, and compliant with Colombian data-protection law. I designed the integrations between the vendor systems; FacePass monitors performance in real time.
+</Entry>
+<Entry title="BeatHub AI" status="Beta">
+  A multi-agent assistant with business context, warehouse data, ML models and tools for each business area.
+  {/* TODO: agent coordination */}
+</Entry>
+<Entry title="Liquidador" status="In approval">
+  Promoter settlements. Designed, waiting for approval.
+</Entry>
+
+Also part of the OS: **Events**, a shared event code across companies with no duplicates and no bottleneck; **Analytics**, embedded dashboards with access control; and **Admin**, with a full audit trail.
+
+## Other work at BeatHub
+
+<Entry title="Project Genesis" meta="project director">
+  A ground-up rebuild of the group's data warehouse, moving from Azure to AWS, for data that is real-time, reliable, scalable, low-maintenance and wider in scope. I defined and approved all standards (best practices, security, retention), make the final design decisions, and lead the external consulting team. We are now integrating the first real-time sources.
+</Entry>
+<Entry title="Praxis partnership" status="In negotiation">
+  A cross-company initiative in which BeatHub staff would capture real-world work video for Praxis, a US company training humanoid robots.
+</Entry>
+<Entry title="Live entertainment calendar" status="Prototype">
+  I wrote the orchestrator around a Claude Managed Agent that compiles Colombia's live events and enriches them with Spotify and Chartmetric data. After Cloudflare started blocking requests, I moved it to a tiered source architecture.
+</Entry>
+<Entry title="Business automation">
+  Make flows that turn Slack forms into SAP purchase orders, and run promoter onboarding from HubSpot through SAGRILAFT compliance into SAP.
+</Entry>
+<Entry title="BeatHub SuperApp" status="In design">
+  One fan-facing app for tickets, the in-venue experience, food, services and wayfinding.
+</Entry>
+<Entry title="Ticket management system" status="Designed & shelved">
+  Fully designed, concept approved and quoted with an external firm. Shelved when the existing vendor offered improvements and lower fees.
+</Entry>
+
+## What's next
+
+Lens keeps being evaluated as more events close. Genesis is bringing in its first real-time sources, Liquidador is waiting for approval, and the SuperApp is in design.
+
+{/* TODO: what I'd do differently */}

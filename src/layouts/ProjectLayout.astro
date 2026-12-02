@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import { url } from "../lib/url";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { title, summary, status, role, dates, stack, repo, sources, draft } = Astro.props.project.data;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="pt-10 pb-6 md:pt-16">
+    <a href={url("/#projects")} class="mono text-muted no-underline hover:text-accent">← All projects</a>
+
+    <header class="mt-8 max-w-[68ch]">
+      {draft && <p class="mono mb-3 text-[#b45309]">Draft — not included in the production build</p>}
+      <h1 class="text-4xl tracking-tight md:text-5xl">{title}</h1>
+      <p class="mt-4 text-xl leading-snug text-muted">{summary}</p>
+    </header>
+
+    <dl class="mt-8 grid max-w-[68ch] grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:grid-cols-4">
+      <div>
+        <dt class="label">Status</dt>
+        <dd class="mt-1.5"><StatusBadge status={status} /></dd>
+      </div>
+      <div>
+        <dt class="label">Role</dt>
+        <dd class="mt-1 font-sans text-[0.9375rem]">{role}</dd>
+      </div>
+      <div>
+        <dt class="label">Dates</dt>
+        <dd class="mt-1 font-sans text-[0.9375rem]">{dates}</dd>
+      </div>
+      <div>
+        <dt class="label">Code</dt>
+        <dd class="mt-1 font-sans text-[0.9375rem]">
+          {repo ? <a href={repo}>Repository ↗</a> : <span class="text-muted">Not public</span>}
+        </dd>
+      </div>
+      <div class="col-span-2 sm:col-span-4">
+        <dt class="label">Stack</dt>
+        <dd class="mono mt-1">{stack.join(" · ")}</dd>
+      </div>
+    </dl>
+
+    <div class="prose mt-4">
+      <slot />
+
+      {sources && sources.length > 0 && (
+        <>
+          <h2 id="sources">Sources</h2>
+          <ul>
+            {sources.map((s) => (
+              <li>
+                <a href={s.url}>{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </article>
+</BaseLayout>

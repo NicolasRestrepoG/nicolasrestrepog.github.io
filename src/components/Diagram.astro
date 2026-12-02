@@ -1,0 +1,58 @@
+---
+import type { DiagramSpec } from "../data/diagrams";
+
+type Props = DiagramSpec;
+
+const { id, width, height, boxes, arrows, labels = [], alt, caption } = Astro.props;
+const HEIGHT = 54;
+const toPoints = (pts: [number, number][]) => pts.map(([x, y]) => `${x},${y}`).join(" ");
+---
+
+<figure class="diagram not-prose my-10">
+  <div class="overflow-x-auto rounded border border-line bg-bg p-3 sm:p-5">
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title`}>
+      <title id={`${id}-title`}>{alt}</title>
+      <defs>
+        <marker
+          id={`${id}-head`}
+          viewBox="0 0 10 10"
+          refX="10"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,1 L10,5 L0,9 z" class="d-head"></path>
+        </marker>
+      </defs>
+
+      {labels.map((l) => (
+        <text x={l.x} y={l.y} text-anchor={l.anchor ?? "start"} class="d-label">{l.text}</text>
+      ))}
+
+      {arrows.map((a) => (
+        <polyline
+          points={toPoints(a.points)}
+          class:list={["d-line", { "is-dashed": a.dashed }]}
+          marker-end={`url(#${id}-head)`}
+          marker-start={a.both ? `url(#${id}-head)` : undefined}
+        />
+      ))}
+
+      {boxes.map((b) => {
+        const h = b.h ?? HEIGHT;
+        const cx = b.x + b.w / 2;
+        return (
+          <g>
+            <rect x={b.x} y={b.y} width={b.w} height={h} rx="4" class:list={["d-box", { "is-accent": b.accent }]} />
+            <text x={cx} y={b.sub ? b.y + h / 2 - 3 : b.y + h / 2 + 5} text-anchor="middle" class="d-title">{b.title}</text>
+            {b.sub && (
+              <text x={cx} y={b.y + h / 2 + 14} text-anchor="middle" class="d-sub">{b.sub}</text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption class="mono mt-3 text-muted">{caption}</figcaption>
+</figure>

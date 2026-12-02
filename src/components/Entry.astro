@@ -1,0 +1,30 @@
+---
+import StatusBadge from "./StatusBadge.astro";
+import type { Status } from "../lib/status";
+
+interface Props {
+  title: string;
+  status?: Status;
+  meta?: string;
+  href?: string;
+}
+
+const { title, status, meta, href } = Astro.props;
+---
+
+<div class="entry not-prose">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <h3 class="font-sans text-[1.0625rem] font-semibold">
+      {href ? <a href={href}>{title}</a> : title}
+    </h3>
+    {status && <StatusBadge status={status} />}
+    {meta && <span class="mono text-muted">{meta}</span>}
+  </div>
+  <div class="mt-1.5 text-[0.98em]"><slot /></div>
+</div>
+
+<style>
+  .entry { padding: 1rem 0; border-top: 1px solid var(--border); }
+  .entry:first-of-type { border-top: 0; padding-top: 0.25rem; }
+  .entry + :global(:not(.entry)) { margin-top: 1.5rem; }
+</style>

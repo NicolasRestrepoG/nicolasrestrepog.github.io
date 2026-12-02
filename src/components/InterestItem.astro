@@ -1,0 +1,19 @@
+---
+import { url } from "../lib/url";
+
+interface Props {
+  title: string;
+  body: string;
+  href?: string;
+}
+
+const { title, body, href } = Astro.props;
+---
+
+<div>
+  <h3 class="font-sans text-[1.0625rem] font-semibold tracking-tight">{title}</h3>
+  <p class="mt-1.5">
+    {body}
+    {href && <> <a href={url(href)} class="whitespace-nowrap">See project →</a></>}
+  </p>
+</div>

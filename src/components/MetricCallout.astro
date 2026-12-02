@@ -1,0 +1,15 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  condition: string;
+}
+
+const { value, label, condition } = Astro.props;
+---
+
+<div class="not-prose my-8 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-1 border-l-2 border-accent pl-5">
+  <span class="font-sans text-4xl font-semibold tracking-tight">{value}</span>
+  <span class="font-sans font-medium">{label}</span>
+  <span class="mono col-span-2 text-muted">{condition}</span>
+</div>
