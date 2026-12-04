@@ -1,0 +1,88 @@
+---
+// Synthetic, hand-drawn plates. Fake strings only: no real plate numbers or photos.
+// Plate colors are the physical colors, so they don't follow the site theme.
+type Plate = {
+  id: string;
+  label: string;
+  kind: "source" | "target";
+  w: number;
+  h: number;
+  bg: string;
+  fg: string;
+  rows: string[];
+  town?: string;
+  note?: string;
+  maxW: string;
+};
+
+const plates: Plate[] = [
+  { id: "cn", label: "Source · China", kind: "source", w: 440, h: 140, bg: "#1f4fae", fg: "#ffffff", rows: ["皖A·12345"], maxW: "100%" },
+  { id: "co-private", label: "Target · private", kind: "target", w: 330, h: 160, bg: "#f5c518", fg: "#111111", rows: ["ABC·123"], town: "BOGOTÁ D.C.", maxW: "100%" },
+  { id: "co-public", label: "Target · public", kind: "target", w: 330, h: 160, bg: "#f7f7f4", fg: "#111111", rows: ["ABC·123"], town: "BOGOTÁ D.C.", maxW: "100%" },
+  { id: "co-moto", label: "Target · motorcycle", kind: "target", w: 200, h: 170, bg: "#f5c518", fg: "#111111", rows: ["ABC", "12D"], maxW: "62%" },
+  { id: "co-diplomatic", label: "Target · diplomatic", kind: "target", w: 330, h: 160, bg: "#1d3f8f", fg: "#eef2fb", rows: ["CD·1234"], note: "format simplified", maxW: "100%" },
+];
+const source = plates[0];
+const targets = plates.slice(1);
+
+function plateSvg(p: Plate) {
+  const fontFamily = "'Inter Tight', 'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans CJK SC', sans-serif";
+  const rowsSvg =
+    p.rows.length === 1
+      ? `<text x="${p.w / 2}" y="${p.town ? p.h * 0.62 : p.h * 0.69}" text-anchor="middle" font-size="${p.h * 0.52}" font-weight="700" textLength="${p.w * 0.84}" lengthAdjust="spacingAndGlyphs" fill="${p.fg}" font-family="${fontFamily}">${p.rows[0]}</text>`
+      : p.rows
+          .map((r, i) => `<text x="${p.w / 2}" y="${p.h * (0.43 + i * 0.42)}" text-anchor="middle" font-size="${p.h * 0.36}" font-weight="700" textLength="${p.w * 0.66}" lengthAdjust="spacingAndGlyphs" fill="${p.fg}" font-family="${fontFamily}">${r}</text>`)
+          .join("");
+  const town = p.town
+    ? `<text x="${p.w / 2}" y="${p.h * 0.88}" text-anchor="middle" font-size="${p.h * 0.11}" font-weight="600" letter-spacing="2" fill="${p.fg}" font-family="${fontFamily}">${p.town}</text>`
+    : "";
+  return `<svg class="plate" viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="Synthetic ${p.label.toLowerCase()} plate reading ${p.rows.join(" ")}"><title>Synthetic plate: ${p.label}</title><rect x="3" y="3" width="${p.w - 6}" height="${p.h - 6}" rx="${p.h * 0.07}" fill="${p.bg}" stroke="#111" stroke-width="5"/><rect x="11" y="11" width="${p.w - 22}" height="${p.h - 22}" rx="${p.h * 0.045}" fill="none" stroke="${p.fg}" stroke-opacity="0.55" stroke-width="2"/>${rowsSvg}${town}</svg>`;
+}
+---
+
+<figure class="plates not-prose wide">
+  <div class="chart-canvas">
+    <div class="grid items-center gap-6 md:grid-cols-[1fr_auto_1.35fr]">
+      {[source].map((p) => (
+        <div class="text-center">
+          <Fragment set:html={plateSvg(p)} />
+          <p class="plate-label is-source">{p.label}</p>
+          <p class="mono text-muted">CCPD · training data</p>
+        </div>
+      ))}
+      <div class="plate-arrow" aria-hidden="true">
+        <svg width="40" height="20" viewBox="0 0 40 20" class="hidden md:block"><path d="M1 10h34M29 4l7 6-7 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        <svg width="20" height="30" viewBox="0 0 20 30" class="md:hidden"><path d="M10 1v24M4 19l6 7 6-7" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        <span class="mono">test</span>
+      </div>
+      <div class="grid grid-cols-2 items-end gap-x-4 gap-y-5">
+        {targets.map((p) => (
+          <div class="text-center">
+            <div style={`max-width:${p.maxW}`} class="mx-auto"><Fragment set:html={plateSvg(p)} /></div>
+            <p class="plate-label">{p.label}</p>
+            {p.note && <p class="mono text-muted">{p.note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <dl class="plate-diffs">
+      <div><dt>Characters</dt><dd>One Chinese character plus Latin letters and digits, vs Latin only.</dd></div>
+      <div><dt>Layout</dt><dd>A single line, vs two-row motorcycle plates and municipality text.</dd></div>
+      <div><dt>Colors</dt><dd>Blue, vs yellow, white and blue depending on the type of service.</dd></div>
+    </dl>
+  </div>
+  <figcaption class="fd-figcaption">Synthetic illustrations. The model learns from the plate on the left and is tested on the four on the right.</figcaption>
+</figure>
+
+<style>
+  .plates { margin: 2.5rem 0; }
+  .plate-label { margin-top: 0.5rem; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; }
+  .plate-label.is-source { color: var(--accent); }
+  .plate-arrow { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; color: var(--muted); }
+  .plate-diffs { display: grid; gap: 0.75rem 1.5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.45; }
+  @media (min-width: 768px) { .plate-diffs { grid-template-columns: repeat(3, 1fr); } }
+  .plate-diffs dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .plate-diffs dd { margin-top: 0.2rem; }
+  .plates :global(svg.plate) { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.12)); }
+</style>

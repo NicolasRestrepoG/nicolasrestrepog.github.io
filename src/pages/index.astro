@@ -6,6 +6,7 @@ import ProjectRow from "../components/ProjectRow.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import SkillGroup from "../components/SkillGroup.astro";
+import TwoQuestions from "../components/TwoQuestions.astro";
 import { site, intro } from "../data/site";
 import { experience } from "../data/experience";
 import { skills } from "../data/skills";
@@ -24,10 +25,15 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
     <div class="max-w-[64ch]">
       <h1 class="text-[2rem] leading-tight tracking-tight md:text-[2.75rem]">{site.name}</h1>
       <p class="mono mt-2 text-muted">{site.role} · {site.location}</p>
+      <!-- INTRO: draft, Nicolas to edit -->
       <div class="mt-6 space-y-4 text-[1.0625rem] md:text-[1.1875rem] md:leading-[1.6]">
         {intro.map((p) => <p>{p}</p>)}
       </div>
     </div>
+  </section>
+
+  <section id="questions" class="scroll-mt-20 border-t border-line py-10 md:py-14">
+    <TwoQuestions />
   </section>
 
   <Section id="projects" label="Selected work" index="01">
@@ -38,7 +44,7 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
     <h3 class="label mt-12 mb-4">More projects</h3>
     <ul class="space-y-5">
       {moreProjects.map((p) => (
-        <li>
+        <li id={p.id} class="scroll-mt-20">
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span class="font-sans text-[1.0625rem] font-semibold">{p.title}</span>
             {p.status && <StatusBadge status={p.status} />}

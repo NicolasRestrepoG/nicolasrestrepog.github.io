@@ -1,43 +1,87 @@
 ---
 title: MedID
-summary: A patient-owned medical record that works across Colombian healthcare providers.
-outcome: Working prototype; building a showcase MVP.
+summary: A medical record that belongs to the patient and follows them across Colombian healthcare providers.
+outcome: Working prototype since October 2026; building a showcase MVP.
 status: Prototype
-role: Designer & developer # TODO: confirm wording
+role: Architect, developer and co-designer
 dates: 2026 – present
-stack: [React, React Native / Expo, NestJS]
+stack: [NestJS microservices, Next.js, React Native / Expo, PostgreSQL, AWS]
 featured: true
 order: 3
+metrics:
+  - { value: "6", label: "roles, one record" }
+  - { value: "2 min", label: "one-time code" }
+  - { value: "100%", label: "of access logged and visible to the patient" }
+sources:
+  - label: "Ley 2015 de 2020, Función Pública"
+    url: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=105472
 ---
 
-import Diagram from "../../components/Diagram.astro";
-import { medid } from "../../data/diagrams";
+import Callout from "../../components/Callout.astro";
+import Roadmap from "../../components/Roadmap.astro";
+import FlowDiagram from "../../components/FlowDiagram.tsx";
+import RoleSwitcher from "../../components/RoleSwitcher.tsx";
+import MedidArchitecture from "../../components/diagrams/MedidArchitecture.astro";
+import { medidConsent, medidViews, medidPatient } from "../../data/flows/medid";
 
-## Problem
+## Why I'm building it
 
-In Colombia, a patient's medical data is scattered across providers, and switching provider often means starting over. MedID is built on one principle: a patient's medical history belongs to the patient, not the hospital.
+After an accident, my brother was taken by ambulance to a hospital 80 blocks away, when one of the country's best hospitals was 10 blocks from where he was. That hospital didn't have the equipment he needed, so we moved him. His records couldn't come with him: releasing them required an administrative process that could take months, and it was a Sunday. At the new hospital, doctors lost time reconstructing what had been done, and still couldn't give him the pain treatment he needed, because they didn't know what he'd already received.
 
-## My role
+His information existed. It just belonged to an institution instead of to him.
 
-Co-designed with Salma Mestre, a medical student, and Oscar Gómez, a regional manager at a Colombian health provider.
+Colombian law already says each person is the owner of their electronic health record (Ley 2015 de 2020, Article 6). In practice, the record still lives in each provider's own system. MedID is built on one principle: a patient's medical history belongs to the patient, not the hospital.
 
-I was building a feature that let doctors open records without explicit consent, until Salma pointed out that nothing proved the doctor was the patient's. Now the patient gives the doctor a one-time code. I wouldn't have seen that risk alone.
+## Who built it
+
+I designed the architecture and wrote all the code. I designed the UI and UX together with Salma Mestre, a medical student, and Oscar Gómez, a regional manager at a Colombian health provider, taught us how providers' processes and systems actually work and how MedID has to integrate with them.
 
 ## How it works
 
-- One record that follows the patient across providers, with views for every role: patient, doctor, pharmacist, receptionist, auditor and provider.
-- Built around existing workflows: what a doctor already enters syncs to the patient's app in real time, with no extra steps.
-- The patient shares their history with a doctor through a one-time code.
-- React web apps, a React Native/Expo mobile app and NestJS microservices, on top of an AI agent layer, a data layer, an integrations layer (providers, hospital systems, third-party APIs) and an async layer for audit and sync.
+- One record follows the patient across providers, with a view for every role.
+- It's built around existing workflows: what a doctor already enters syncs to the patient's app in real time, with no extra step.
+- The patient controls access. A provider can't open the record without a one-time code from the patient.
+- Every access is logged, and the patient is notified and can see the log.
 
-<Diagram {...medid} />
+<FlowDiagram client:visible {...medidConsent} />
 
-{/* TODO: synthetic screenshots (optional) */}
+<Callout title="The design change that matters most" tone="accent">
+  I first built a feature that let doctors open records without explicit consent, until Salma pointed out that nothing proved the doctor was the patient's. Now the patient gives the doctor a one-time code (step 3). I wouldn't have seen that risk alone.
+</Callout>
 
-## Status
+<Callout title="Emergencies">
+  Emergency staff can open an emergency summary without the code (medications, allergies, blood type, conditions), with a mandatory justification. The access is logged immediately, flagged for review, and the patient is told the next time they open the app.
+</Callout>
 
-Working prototype; adding features to build a showcase MVP. Shown here: design and architecture only.
+## One record, six views
 
-## What I'd do next
+<RoleSwitcher client:visible views={medidViews} patient={medidPatient} />
 
-Find a provider that pilots it with real users.
+*The same record, shown to each role only as much as it needs.*
+
+## Architecture
+
+<MedidArchitecture />
+
+Each service is its own NestJS app with its own database schema. Clinical notes are append-only, so nothing is ever overwritten, and the audit log can't be modified, even by the platform team. Each insurer connects through its own adapter behind one shared interface, so adding an insurer doesn't change the services that use it.
+
+## AI, with guardrails
+
+The AI layer isn't built yet, but its rules are. It will help patients use the app by voice or chat, point them to the right appointment based on symptoms, explain results, and help doctors, for example by warning when they're about to prescribe a medication the patient is allergic to.
+
+In a medical record, an AI mistake can hurt someone, so reliability is part of the design rather than added later: every AI output is labeled as AI-generated, nothing AI-generated is written to a record without a human confirming it, every response is checked against a fixed schema before it's used, every AI interaction is logged, and the app keeps working if the AI is unavailable.
+
+## Roadmap
+
+<Roadmap
+  label="MedID roadmap"
+  items={[
+    { label: "Architecture and technical spec", when: "Mar 2026" },
+    { label: "Working prototype", when: "Oct 2026" },
+    { label: "Showcase MVP", horizon: "now" },
+    { label: "Closed pilot with one institution", horizon: "next" },
+    { label: "AI assistant by voice and chat", horizon: "later" },
+    { label: "Decision support for doctors", horizon: "later" },
+    { label: "Imaging", horizon: "later" },
+  ]}
+/>

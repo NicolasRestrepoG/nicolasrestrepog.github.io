@@ -1,10 +1,11 @@
 import type { Status } from "../lib/status";
 
-export const moreProjects: { title: string; status?: Status; meta?: string; body: string }[] = [
+export const moreProjects: { id?: string; title: string; status?: Status; meta?: string; body: string }[] = [
   {
+    id: "markowitz",
     title: "Project Markowitz",
     status: "In progress",
-    body: "A multi-agent system I'm building to trade stocks and ETFs autonomously through my own brokerage account, over 14–21-day holding periods. Currently in training. No results yet.",
+    body: "A multi-agent system I'm building to trade stocks and ETFs autonomously through my own brokerage account, over 14–21-day holding periods. It's where I'll test agent coordination outside BeatHub. Currently in training; no results yet.",
   },
   {
     title: "Live entertainment calendar",

@@ -1,0 +1,60 @@
+---
+// Past milestones carry an exact month and year. Future items use horizons only, never dates.
+import StatusBadge from "./StatusBadge.astro";
+import type { Status } from "../lib/status";
+
+export type RoadmapItem = {
+  label: string;
+  when?: string;
+  horizon?: "past" | "now" | "next" | "later";
+  status?: Status;
+  note?: string;
+};
+
+interface Props {
+  items: RoadmapItem[];
+  label?: string;
+  wide?: boolean;
+}
+
+const { items, label = "Roadmap", wide = false } = Astro.props;
+const past = items.filter((i) => (i.horizon ?? "past") === "past");
+const future = (["now", "next", "later"] as const)
+  .map((h) => ({ h, items: items.filter((i) => i.horizon === h) }))
+  .filter((g) => g.items.length > 0);
+const names = { now: "Now", next: "Next", later: "Later" };
+---
+
+<div class:list={["roadmap not-prose", { wide }]}>
+  <p class="label mb-4">{label}</p>
+  <ol class="rm">
+    {past.map((it) => (
+      <li class="rm-col is-past">
+        <span class="rm-dot" aria-hidden="true"></span>
+        <p class="rm-when mono">{it.when}</p>
+        <p class="rm-item">
+          {it.label}
+          {it.status && <> <StatusBadge status={it.status} /></>}
+        </p>
+        {it.note && <p class="rm-note">{it.note}</p>}
+      </li>
+    ))}
+    {future.map((g) => (
+      <li class:list={["rm-col", `is-${g.h}`]}>
+        <span class="rm-dot" aria-hidden="true"></span>
+        <p class="rm-when rm-horizon">{names[g.h]}</p>
+        <ul class="space-y-2">
+          {g.items.map((it) => (
+            <li>
+              <p class="rm-item">
+                {it.label}
+                {it.status && <> <StatusBadge status={it.status} /></>}
+              </p>
+              {it.note && <p class="rm-note">{it.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,0 +1,67 @@
+---
+// Frame for the ALPR results. Bars stay as dashed outlines until real numbers exist.
+// RESULTS: replace `values` with plate-level accuracy (0–100) per type when the baseline is ready.
+const types = ["Private", "Public", "Motorcycle", "Diplomatic"];
+const values: { baseline?: number; adapted?: number }[] = types.map(() => ({}));
+
+const W = 560, H = 300;
+const x0 = 52, x1 = 548, yb = 240, yt = 20;
+const Y = (v: number) => yb - (v / 100) * (yb - yt);
+const group = (x1 - x0) / types.length;
+const barW = 34;
+const ghost = [62, 58]; // outline heights for empty bars, so the frame reads as a bar chart
+const hasData = values.some((v) => v.baseline !== undefined);
+---
+
+<figure class="chart not-prose">
+  <div class="chart-canvas">
+    <div class="relative">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Grouped bar chart of plate-level accuracy per plate type, baseline versus after adaptation. No results yet: the baseline is still running.">
+      <title>ALPR results: plate-level accuracy per plate type</title>
+      {[0, 25, 50, 75, 100].map((v) => (
+        <g>
+          <line x1={x0} x2={x1} y1={Y(v)} y2={Y(v)} class={v === 0 ? "chart-axis" : "chart-grid"} />
+          <text x={x0 - 8} y={Y(v) + 4} text-anchor="end" class="chart-tick">{v}%</text>
+        </g>
+      ))}
+      {types.map((t, i) => {
+        const cx = x0 + group * (i + 0.5);
+        return (
+          <g>
+            {[0, 1].map((j) => {
+              const v = j === 0 ? values[i].baseline : values[i].adapted;
+              const h = v === undefined ? Y(0) - Y(ghost[j]) : Y(0) - Y(v);
+              return <rect x={cx - barW - 3 + j * (barW + 6)} y={yb - h} width={barW} height={h} class:list={["res-bar", j ? "is-after" : "is-base", { "is-empty": v === undefined }]} />;
+            })}
+            <text x={cx} y={yb + 20} text-anchor="middle" class="chart-tick">{t}</text>
+          </g>
+        );
+      })}
+      <text x={16} y={(yt + yb) / 2} text-anchor="middle" class="chart-tick" transform={`rotate(-90 16 ${(yt + yb) / 2})`}>plate-level accuracy</text>
+    </svg>
+    {!hasData && <p class="res-msg">Baseline running. Results will appear here.</p>}
+    </div>
+    <ul class="res-legend">
+      <li><span class="res-swatch is-base"></span> Baseline (no adaptation)</li>
+      <li><span class="res-swatch is-after"></span> After adaptation</li>
+    </ul>
+  </div>
+  <figcaption class="fd-figcaption">Plate-level accuracy per Colombian plate type. Empty until the baseline evaluation is done.</figcaption>
+</figure>
+
+<style>
+  .res-bar.is-base { fill: var(--muted); }
+  .res-bar.is-after { fill: var(--accent); }
+  .res-bar.is-empty { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .res-bar.is-empty.is-after { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .res-msg {
+    position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+    max-width: 80%; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg);
+    font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; text-align: center; line-height: 1.35;
+  }
+  @media (max-width: 639px) { svg :global(.chart-tick) { font-size: 19px; } }
+  .res-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; font-family: var(--font-sans); font-size: 0.875rem; }
+  .res-legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .res-swatch { width: 14px; height: 14px; border-radius: 2px; border: 1.5px dashed var(--border-strong); }
+  .res-swatch.is-after { border-color: var(--accent); }
+</style>

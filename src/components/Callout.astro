@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+  id?: string;
+  tone?: "default" | "accent";
+}
+
+const { title, id, tone = "default" } = Astro.props;
+---
+
+<aside id={id} class:list={["callout not-prose", { "is-accent": tone === "accent" }]}>
+  {title && <p class="callout-title">{title}</p>}
+  <div class="callout-body"><slot /></div>
+</aside>

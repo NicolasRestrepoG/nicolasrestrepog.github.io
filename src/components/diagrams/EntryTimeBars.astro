@@ -1,0 +1,26 @@
+---
+// FacePass vs a regular ticket at the gate. Scale: 7 s = full bar width.
+const fpPct = (3 / 7) * 100;
+---
+
+<figure class="chart not-prose">
+  <div class="chart-canvas">
+    <div class="bars" role="img" aria-label="A regular ticket takes about 7 seconds per entry; FacePass takes under 3 seconds.">
+      <div>
+        <p class="bar-label">Regular ticket <span class="text-muted">· finding the phone, opening the app, weak signal</span></p>
+        <div class="bar-line">
+          <svg class="bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10" class="bar-muted" /></svg>
+          <span class="bar-value">~7 s</span>
+        </div>
+      </div>
+      <div>
+        <p class="bar-label">FacePass</p>
+        <div class="bar-line">
+          <svg class="bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={fpPct} height="10" class="bar-accent" /></svg>
+          <span class="bar-value is-accent">&lt;3 s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="fd-figcaption">Average time per entry at the turnstile.</figcaption>
+</figure>

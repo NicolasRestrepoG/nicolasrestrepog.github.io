@@ -1,0 +1,27 @@
+---
+// Planned vs forecast vs what happened. Bar lengths are to scale (150,000 vs 60,000 tickets);
+// the six blocks are dates, not tickets. Labels are HTML so they stay readable on small screens.
+const forecastPct = (60_000 / 150_000) * 100;
+---
+
+<figure class="chart not-prose">
+  <div class="chart-canvas">
+    <div class="bars" role="img" aria-label="The plan was about 15 concerts and 150,000 tickets; Lens forecast about 60,000 tickets; the run was cut to 6 dates and all of them sold out, the last on show day.">
+      <div>
+        <p class="bar-label">Planned: ~15 concerts, ~150,000 tickets</p>
+        <svg class="bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10" class="bar-muted" /></svg>
+      </div>
+      <div>
+        <p class="bar-label">Lens forecast: ~60,000 tickets</p>
+        <svg class="bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={forecastPct} height="10" class="bar-accent" /></svg>
+      </div>
+      <div>
+        <p class="bar-label">What happened: 6 dates, all sold out, the last on show day</p>
+        <svg class="blocks" viewBox="0 0 160 22" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => <rect x={i * 27} y="0" width="22" height="22" rx="2" class="bar-solid" />)}
+        </svg>
+      </div>
+    </div>
+  </div>
+  <figcaption class="fd-figcaption">Morat's 2026 run in Bogotá.</figcaption>
+</figure>

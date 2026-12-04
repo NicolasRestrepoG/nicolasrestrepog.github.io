@@ -25,7 +25,7 @@ export const skills: SkillGroup[] = [
   {
     group: "Data",
     items: ["AWS", "Azure Data Factory", "Databricks", "Power BI", "SQL Server", "MongoDB"],
-    links: [{ label: "Project Genesis", href: "/projects/beathub-os#other-work-at-beathub" }],
+    links: [{ label: "Project Genesis", href: "/projects/beathub-os#genesis" }],
   },
   {
     group: "Applications",
@@ -43,7 +43,7 @@ export const skills: SkillGroup[] = [
   {
     group: "Integration & automation",
     items: ["Make", "SAP", "HubSpot"],
-    links: [{ label: "Business automation", href: "/projects/beathub-os#other-work-at-beathub" }],
+    links: [{ label: "Business automation", href: "/projects/beathub-os#also-at-beathub" }],
   },
   {
     group: "Spoken languages",

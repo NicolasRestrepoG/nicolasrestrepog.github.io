@@ -8,7 +8,7 @@ interface Props {
   project: CollectionEntry<"projects">;
 }
 
-const { title, summary, status, role, dates, stack, repo, sources, draft } = Astro.props.project.data;
+const { title, summary, status, role, dates, stack, repo, code, metrics, sources, draft } = Astro.props.project.data;
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -37,7 +37,7 @@ const { title, summary, status, role, dates, stack, repo, sources, draft } = Ast
       <div>
         <dt class="label">Code</dt>
         <dd class="mt-1 font-sans text-[0.9375rem]">
-          {repo ? <a href={repo}>Repository ↗</a> : <span class="text-muted">Not public</span>}
+          {repo ? <a href={repo}>Repository ↗</a> : <span class:list={{ "text-muted": !code }}>{code ?? "Not public"}</span>}
         </dd>
       </div>
       <div class="col-span-2 sm:col-span-4">
@@ -45,6 +45,20 @@ const { title, summary, status, role, dates, stack, repo, sources, draft } = Ast
         <dd class="mono mt-1">{stack.join(" · ")}</dd>
       </div>
     </dl>
+
+    {metrics && metrics.length > 0 && (
+      <dl class="mt-8 flex max-w-[68ch] flex-wrap gap-x-10 gap-y-5 border-l-2 border-accent pl-5" aria-label="Key numbers">
+        {metrics.map((m) => (
+          <div class="flex flex-col-reverse">
+            <dt class="font-sans text-[0.9375rem] font-medium leading-snug">
+              {m.label}
+              {m.note && <span class="mono block font-normal text-muted">{m.note}</span>}
+            </dt>
+            <dd class:list={["font-sans font-semibold tracking-tight", m.text ? "text-xl leading-[2.5rem]" : "text-4xl"]}>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
 
     <div class="prose mt-4">
       <slot />

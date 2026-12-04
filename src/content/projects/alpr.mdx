@@ -1,46 +1,62 @@
 ---
 title: Colombian License Plate Recognition (ALPR)
 summary: "A domain-shift experiment: a CNN plate recognizer trained on Chinese plates, tested on Colombian ones."
-outcome: Baseline evaluation in progress.
+outcome: Code public. Baseline evaluation in progress.
 status: In progress
-role: Sole developer
+role: "Sole developer: I write all the code"
 dates: Aug 2026 – present
 stack: [Python, PyTorch, CNN]
 featured: true
 order: 2
+code: "Public [TODO: repo URL]"
+metrics:
+  - { value: "1", label: "source country", note: "China, CCPD" }
+  - { value: "4", label: "Colombian plate types tested" }
+  - { value: "Baseline running", label: "results claimed so far: none", text: true }
 sources:
   - label: "CCPD repository"
     url: https://github.com/detectRecog/CCPD
   - label: "Xu et al., “Towards End-to-End License Plate Detection and Recognition: A Large Dataset and Baseline,” ECCV 2018"
     url: https://openaccess.thecvf.com/content_ECCV_2018/papers/Zhenbo_Xu_Towards_End-to-End_License_ECCV_2018_paper.pdf
+  - label: "Wikipedia, “Vehicle registration plates of Colombia”"
+    url: https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia
+  - label: "El Espectador, on plate colors by type of service"
+    url: https://www.elespectador.com/autos/vehiculos-con-placa-blanca-diferencias-con-la-placa-amarilla-beneficios-y-como-solicitarla/
 ---
 
-import Diagram from "../../components/Diagram.astro";
-import { alpr } from "../../data/diagrams";
+import Roadmap from "../../components/Roadmap.astro";
+import PlateGallery from "../../components/diagrams/PlateGallery.astro";
+import AlprExperiment from "../../components/diagrams/AlprExperiment.astro";
+import ResultsEmptyChart from "../../components/diagrams/ResultsEmptyChart.astro";
 
-{/* TODO: add `repo:` to the frontmatter once the repo URL is confirmed (and "Code public." to the outcome) */}
+{/* TODO: add `repo:` to the frontmatter once the repo URL is confirmed, and drop `code:` (the schema rejects non-URLs in `repo`). */}
 
-## Problem
+## The problem
 
-Colombia has few large, high-quality labeled datasets. Many models used here are trained on data from somewhere else. Can models trained on scarce and foreign data still perform in Colombia, even in transportation?
+Colombia has few large, high-quality labeled datasets, so many models used here are trained on data from somewhere else. Does a model trained on foreign data still work here, and how much data does it take to close the gap?
 
-### Why this experiment
+I hit this first at BeatHub, where a forecasting model built for concerts doesn't transfer to theater or sports. But event types differ in too many ways at once to study why. License plates are a cleaner version of the same problem: the task stays fixed while the data changes.
 
-At BeatHub, a forecasting model built for concerts doesn't transfer to theater or sports, but event types differ in too many ways at once to study why. License plates are a cleaner version of the same problem: the task stays fixed while the data distribution changes.
+## The shift, visualized
 
-## My role
+<PlateGallery />
 
-Sole developer: I write all the code, including the CNN recognizer.
+## The experiment
 
-## How it works
+I train a CNN-based plate recognizer on Chinese license plates and test it on Colombian diplomatic, motorcycle, public and private plates. The experiment measures how much plate-level accuracy drops on each plate type, and how much adaptation recovers. The first adaptation method I'll test is generating synthetic Colombian plates.
 
-Training a CNN-based plate recognizer on Chinese license plates and testing it on Colombian diplomatic, motorcycle, public, and private plates. The experiment measures how much plate-level accuracy decreases on each plate type, and how much adaptation methods recover.
+- Character recognition uses a CNN I wrote from scratch, not off-the-shelf OCR.
+- Version 0 uses a third-party plate detector; my own detector comes next.
+- DIVIPOLA, DANE's official municipality codes, checks the municipality printed on Colombian plates.
+- Colombian test data: public Roboflow Universe sets plus a small set of my own.
 
-- Character recognition uses a CNN I wrote from scratch, not off-the-shelf OCR. V0 uses a third-party plate detector; my own detector comes next.
-- DIVIPOLA (DANE's official municipality codes) validates the municipality name printed on Colombian plates.
-- Colombian evaluation data: public Roboflow Universe sets ("placas colombianas ITM", "placas colombianas", "Proyecto Placas") plus a small set of my own.
+<AlprExperiment />
 
-<Diagram {...alpr} />
+## Results
+
+{/* RESULTS: add numbers to ResultsEmptyChart when the baseline is ready */}
+
+<ResultsEmptyChart />
 
 ### Data and licenses
 
@@ -57,12 +73,15 @@ Training a CNN-based plate recognizer on Chinese license plates and testing it o
 
 No raw Colombian plate images are shown here.
 
-## Status
+## Roadmap
 
-Baseline evaluation in progress. No results yet.
-
-{/* RESULTS: add when baseline is ready */}
-
-## What I'd do next
-
-Baseline per plate type, then adaptation methods, then my own plate detector.
+<Roadmap
+  label="ALPR roadmap"
+  items={[
+    { label: "Project started", when: "Aug 2026" },
+    { label: "Baseline per plate type", horizon: "now" },
+    { label: "Synthetic Colombian plates for adaptation", horizon: "next" },
+    { label: "My own plate detector", horizon: "next" },
+    { label: "A real vehicle access-control deployment", horizon: "later" },
+  ]}
+/>

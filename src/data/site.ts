@@ -11,9 +11,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/nicolasrestrepog",
 };
 
-// INTRO: draft
+// INTRO: draft, Nicolas to edit
 export const intro = [
-  "I'm Nicolas Restrepo, a computer scientist from Colombia. I lead product and innovation at BeatHub Entertainment, Colombia's leading live-entertainment group, where I designed BeatHub OS: the platform the group's seven companies use to make decisions, from building an event's business model to forecasting its sales.",
-  "On my own projects I write the code: a license plate recognizer trained on Chinese plates and tested on Colombian ones, a multi-agent system that trades stocks and ETFs, and MedID, a healthcare app that gives Colombians ownership of their medical history.",
-  "What connects all of it is one problem: building reliability into intelligent systems instead of around them. I want to go deep on two versions of it: vision models that still work when trained on scarce or foreign data, and agents that learn to coordinate and check each other's work.",
+  "I'm Nicolas Restrepo, a computer scientist from Colombia. At BeatHub Entertainment I lead product and innovation, and I designed BeatHub OS, the platform the group's seven companies use to make decisions, from building an event's business model to forecasting its sales. Building it taught me that the hard part of intelligent systems isn't making them work once. It's keeping them reliable when the data or the task changes. My own projects test that: a plate recognizer trained on Chinese plates and tested on Colombian ones, a multi-agent trading system, and MedID, a medical record that belongs to the patient.",
 ];

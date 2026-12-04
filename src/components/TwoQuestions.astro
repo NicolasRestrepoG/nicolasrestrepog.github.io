@@ -1,0 +1,55 @@
+---
+import { url } from "../lib/url";
+
+const cards = [
+  {
+    title: "Models that transfer",
+    hit: { name: "BeatHub Lens", text: "works for concerts; theater, festivals and sports each need a new model.", href: "/projects/beathub-os/#lens" },
+    question: "Can a model trained on scarce or foreign data still perform in Colombia?",
+    test: { name: "ALPR", text: "train on Chinese plates, test on Colombian ones.", href: "/projects/alpr/" },
+  },
+  {
+    title: "Agents that coordinate",
+    hit: { name: "BeatHub AI", text: "became reliable only after we replaced free collaboration with coded handoffs.", href: "/projects/beathub-os/#beathub-ai" },
+    question: "Can agents learn to coordinate and check each other's work, so reliability lives inside the system?",
+    test: { name: "Project Markowitz", text: "a multi-agent system that trades stocks and ETFs.", href: "/#markowitz" },
+  },
+];
+---
+
+<div class="tq">
+  <h2 class="font-sans text-xl font-semibold tracking-tight md:text-2xl">Two questions I keep running into</h2>
+  <p class="mt-2 max-w-[64ch] italic text-muted">
+    Reliability that is hand-built around intelligent systems doesn't scale. These are the two places I hit that wall, and where I'm testing a way past it.
+  </p>
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    {cards.map((c) => (
+      <article class="tq-card">
+        <h3 class="font-sans text-lg font-semibold tracking-tight">{c.title}</h3>
+        <ol class="mt-4">
+          <li class="tq-box">
+            <p class="label">Where I hit it</p>
+            <p class="mt-1.5"><a href={url(c.hit.href)} class="font-sans font-semibold">{c.hit.name}</a> {c.hit.text}</p>
+          </li>
+          <li class="tq-arrow" aria-hidden="true"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1v18M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></li>
+          <li class="tq-box is-question">
+            <p class="label">The question</p>
+            <p class="mt-1.5 font-sans font-medium leading-snug">{c.question}</p>
+          </li>
+          <li class="tq-arrow" aria-hidden="true"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1v18M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></li>
+          <li class="tq-box">
+            <p class="label">Where I test it</p>
+            <p class="mt-1.5"><a href={url(c.test.href)} class="font-sans font-semibold">{c.test.name}</a>: {c.test.text}</p>
+          </li>
+        </ol>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tq-card { padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .tq-box { padding: 0.8rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 0.98rem; line-height: 1.5; }
+  .tq-box.is-question { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .tq-arrow { display: flex; justify-content: center; padding: 0.3rem 0; color: var(--muted); }
+</style>
