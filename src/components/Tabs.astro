@@ -1,0 +1,123 @@
+---
+// Tabbed sections for long project pages. Without JS every panel shows and the tabs are anchor links.
+// Deep links (#lens, #genesis…) open the panel that contains the target.
+interface Props {
+  tabs: { id: string; label: string }[];
+  label: string;
+}
+
+const { tabs, label } = Astro.props;
+const ids = tabs.map((t) => t.id);
+const css = tabs.map((t) => `.tabs[data-active="${t.id}"] > #${t.id}{display:block}`).join("");
+---
+
+<div class="tabs" data-tabs>
+  <style is:inline set:html={`.tabs[data-active] > .tab-panel{display:none}${css}`}></style>
+  <script is:inline define:vars={{ ids }}>
+    (() => {
+      const root = document.currentScript.parentElement;
+      const h = decodeURIComponent(location.hash.slice(1));
+      root.dataset.active = ids.includes(h) ? h : ids[0];
+    })();
+  </script>
+  <nav class="tabs-bar" aria-label={label}>
+    <div class="tabs-list" role="tablist">
+      {tabs.map((t, i) => (
+        <a href={`#${t.id}`} id={`tab-${t.id}`} role="tab" class="tabs-tab" aria-controls={t.id} aria-selected={i === 0 ? "true" : "false"} data-tab={t.id}>
+          {t.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+  <slot />
+  <script is:inline>
+    (() => {
+      // Resolve deep links to an element inside a panel before first paint.
+      const root = document.currentScript.parentElement;
+      const h = decodeURIComponent(location.hash.slice(1));
+      const panel = h && document.getElementById(h)?.closest(".tab-panel");
+      if (panel && panel.parentElement === root) root.dataset.active = panel.id;
+    })();
+  </script>
+</div>
+
+<script>
+  const HEADER = 56;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>("[data-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>(":scope > .tab-panel")];
+    const bar = root.querySelector<HTMLElement>(".tabs-bar")!;
+    const list = root.querySelector<HTMLElement>(".tabs-list")!;
+
+    const sync = () => {
+      const active = root.dataset.active;
+      for (const t of tabs) {
+        const on = t.dataset.tab === active;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) list.scrollLeft = t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2;
+      }
+    };
+
+    const barTop = () => root.getBoundingClientRect().top + scrollY - HEADER;
+
+    function open(id: string, target?: HTMLElement | null, push = true) {
+      root.dataset.active = id;
+      sync();
+      if (push) history.pushState(null, "", `#${target?.id ?? id}`);
+      if (target && target.id !== id) target.scrollIntoView({ block: "start" });
+      else if (scrollY > barTop()) scrollTo({ top: barTop() });
+    }
+
+    // Prev / next links at the end of each panel.
+    panels.forEach((p, i) => {
+      const nav = document.createElement("nav");
+      nav.className = "tabs-pager";
+      nav.setAttribute("aria-label", "Sections");
+      const link = (j: number, dir: "prev" | "next") => {
+        const t = tabs[j];
+        if (!t) return "";
+        return `<a href="#${t.dataset.tab}" data-goto="${t.dataset.tab}" class="tabs-pager-${dir}"><span class="label">${dir === "prev" ? "← Previous" : "Next →"}</span><span>${t.textContent!.trim()}</span></a>`;
+      };
+      nav.innerHTML = link(i - 1, "prev") + link(i + 1, "next");
+      p.append(nav);
+    });
+
+    root.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='#']");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const id = decodeURIComponent(a.hash.slice(1));
+      const el = document.getElementById(id);
+      const panel = el?.closest<HTMLElement>(".tab-panel");
+      if (!panel || panel.parentElement !== root) return;
+      e.preventDefault();
+      open(panel.id, el);
+      if (a.dataset.tab) a.focus();
+    });
+
+    // Arrow keys move between tabs (WAI-ARIA tabs pattern).
+    bar.addEventListener("keydown", (e) => {
+      const i = tabs.findIndex((t) => t.dataset.tab === root.dataset.active);
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const t = tabs[(next + tabs.length) % tabs.length];
+      open(t.dataset.tab!, null);
+      t.focus();
+    });
+
+    addEventListener("popstate", () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      const panel = el?.closest<HTMLElement>(".tab-panel");
+      if (panel && panel.parentElement === root) open(panel.id, el, false);
+      else if (!id) open(panels[0].id, null, false);
+    });
+
+    sync();
+    // A deep link already chose the panel; bring the target into view under the sticky bars.
+    const initial = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (initial) requestAnimationFrame(() => initial.scrollIntoView({ block: "start" }));
+  }
+</script>

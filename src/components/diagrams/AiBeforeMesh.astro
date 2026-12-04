@@ -1,0 +1,7 @@
+---
+// Static wrapper: using FlowDiagram un-hydrated directly in MDX next to hydrated copies breaks dev renders.
+import FlowDiagram from "../FlowDiagram.tsx";
+import { aiBefore } from "../../data/flows/beathub-os";
+---
+
+<FlowDiagram {...aiBefore} />

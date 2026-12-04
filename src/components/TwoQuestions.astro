@@ -1,5 +1,8 @@
 ---
 import { url } from "../lib/url";
+import { liveLinks } from "../lib/links";
+
+const isLive = await liveLinks();
 
 const cards = [
   {
@@ -29,7 +32,7 @@ const cards = [
         <ol class="mt-4">
           <li class="tq-box">
             <p class="label">Where I hit it</p>
-            <p class="mt-1.5"><a href={url(c.hit.href)} class="font-sans font-semibold">{c.hit.name}</a> {c.hit.text}</p>
+            <p class="mt-1.5">{isLive(c.hit.href) ? <a href={url(c.hit.href)} class="font-sans font-semibold">{c.hit.name}</a> : <span class="font-sans font-semibold">{c.hit.name}</span>} {c.hit.text}</p>
           </li>
           <li class="tq-arrow" aria-hidden="true"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1v18M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></li>
           <li class="tq-box is-question">
@@ -39,7 +42,7 @@ const cards = [
           <li class="tq-arrow" aria-hidden="true"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1v18M2 14l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></li>
           <li class="tq-box">
             <p class="label">Where I test it</p>
-            <p class="mt-1.5"><a href={url(c.test.href)} class="font-sans font-semibold">{c.test.name}</a>: {c.test.text}</p>
+            <p class="mt-1.5">{isLive(c.test.href) ? <a href={url(c.test.href)} class="font-sans font-semibold">{c.test.name}</a> : <span class="font-sans font-semibold">{c.test.name}</span>}: {c.test.text}</p>
           </li>
         </ol>
       </article>

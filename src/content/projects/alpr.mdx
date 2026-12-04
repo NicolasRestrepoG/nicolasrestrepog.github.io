@@ -8,7 +8,7 @@ dates: Aug 2026 – present
 stack: [Python, PyTorch, CNN]
 featured: true
 order: 2
-code: "Public [TODO: repo URL]"
+repo: https://github.com/NicolasRestrepoG/ALPR_Project
 metrics:
   - { value: "1", label: "source country", note: "China, CCPD" }
   - { value: "4", label: "Colombian plate types tested" }
@@ -29,8 +29,6 @@ import PlateGallery from "../../components/diagrams/PlateGallery.astro";
 import AlprExperiment from "../../components/diagrams/AlprExperiment.astro";
 import ResultsEmptyChart from "../../components/diagrams/ResultsEmptyChart.astro";
 
-{/* TODO: add `repo:` to the frontmatter once the repo URL is confirmed, and drop `code:` (the schema rejects non-URLs in `repo`). */}
-
 ## The problem
 
 Colombia has few large, high-quality labeled datasets, so many models used here are trained on data from somewhere else. Does a model trained on foreign data still work here, and how much data does it take to close the gap?
@@ -48,7 +46,7 @@ I train a CNN-based plate recognizer on Chinese license plates and test it on Co
 - Character recognition uses a CNN I wrote from scratch, not off-the-shelf OCR.
 - Version 0 uses a third-party plate detector; my own detector comes next.
 - DIVIPOLA, DANE's official municipality codes, checks the municipality printed on Colombian plates.
-- Colombian test data: public Roboflow Universe sets plus a small set of my own.
+- Colombian test data: public Roboflow Universe sets plus a small set of my own, collected with a [data capture app](https://github.com/NicolasRestrepoG/LPR-Data_Capture_App) I built for it.
 
 <AlprExperiment />
 
@@ -65,7 +63,7 @@ I train a CNN-based plate recognizer on Chinese license plates and test it on Co
 | Dataset | Role | License / note |
 |---|---|---|
 | CCPD | Source (China) | MIT license; cite Xu et al., ECCV 2018 |
-| Roboflow "placas colombianas ITM", "placas colombianas", "Proyecto Placas" | Target (Colombia) | License set by each uploader [TODO: confirm each] |
+| Roboflow "placas colombianas ITM", "placas colombianas", "Proyecto Placas" | Target (Colombia) | Public sets; used for non-commercial research only |
 | Own images | Target (Colombia) | Personal data; not published |
 | DIVIPOLA (DANE) | Municipality validation | Public reference |
 

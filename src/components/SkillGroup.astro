@@ -1,12 +1,15 @@
 ---
 import type { SkillGroup } from "../data/skills";
 import { url } from "../lib/url";
+import { liveLinks } from "../lib/links";
 
 interface Props {
   group: SkillGroup;
 }
 
-const { group, items, links } = Astro.props.group;
+const { group, items } = Astro.props.group;
+const isLive = await liveLinks();
+const links = Astro.props.group.links?.filter((l) => isLive(l.href));
 ---
 
 <div class="grid gap-x-6 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr]">

@@ -8,6 +8,7 @@ dates: Aug 2025 – present
 stack: [Angular, NestJS, FastAPI, Azure, SQL]
 featured: true
 order: 1
+draft: true # hidden in production until it is finished
 metrics:
   - { value: "8", label: "live modules" }
   - { value: "140+", label: "monthly active users" }
@@ -21,6 +22,8 @@ import MetricGroup from "../../components/MetricGroup.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import Callout from "../../components/Callout.astro";
 import Roadmap from "../../components/Roadmap.astro";
+import Tabs from "../../components/Tabs.astro";
+import TabPanel from "../../components/TabPanel.astro";
 import BeforeAfter from "../../components/BeforeAfter.tsx";
 import ModuleMap from "../../components/ModuleMap.tsx";
 import FlowDiagram from "../../components/FlowDiagram.tsx";
@@ -29,7 +32,29 @@ import MoratBars from "../../components/diagrams/MoratBars.astro";
 import EntryTimeBars from "../../components/diagrams/EntryTimeBars.astro";
 import GenesisMedallion from "../../components/diagrams/GenesisMedallion.astro";
 import { osSections, eventPath } from "../../data/os-modules";
-import { osArchitecture, facepassFlow, aiBefore, aiAfter } from "../../data/flows/beathub-os";
+import AiBeforeMesh from "../../components/diagrams/AiBeforeMesh.astro";
+import { osArchitecture, facepassFlow, aiAfter } from "../../data/flows/beathub-os";
+
+<Tabs
+  label="BeatHub OS sections"
+  tabs={[
+    { id: "overview", label: "Overview" },
+    { id: "modules", label: "Modules" },
+    { id: "architecture", label: "Architecture" },
+    { id: "lens", label: "Lens" },
+    { id: "facepass", label: "FacePass" },
+    { id: "beathub-ai", label: "BeatHub AI" },
+    { id: "bidsheets", label: "Bidsheets" },
+    { id: "behind", label: "Behind the platform" },
+    { id: "roadmap", label: "Roadmap" },
+  ]}
+>
+
+<TabPanel id="overview">
+
+<div class="split wide">
+
+<div class="split-col">
 
 ## Before BeatHub OS
 
@@ -51,6 +76,10 @@ So some of the group's biggest decisions, like whether to add a date or how to p
   ]}
 />
 
+</div>
+
+<div class="split-col">
+
 ## What it is
 
 BeatHub OS is the platform the seven companies of the BeatHub Entertainment Group use to make decisions, from building an event's business model to forecasting its sales. Today it has 8 live modules and 140+ monthly active users across finance, operations, the C-suite, marketing, sales, promoting, talent buying and IT.
@@ -66,6 +95,14 @@ I designed BeatHub OS and lead its development.
 - Reviewed and debugged code with the developer, who wrote most of the implementation, and decide when each feature ships.
 </RoleBlock>
 
+</div>
+
+</div>
+
+</TabPanel>
+
+<TabPanel id="modules">
+
 ## Explore the platform
 
 *Five sections, each with its own modules. Select one to see what it does.*
@@ -76,17 +113,33 @@ I designed BeatHub OS and lead its development.
   The least glamorous app is the one everything depends on. Before Events, the same concert could exist under different names and codes in ticketing, finance and production. Events gives every event one code across all seven companies and blocks duplicates. That single code is what lets the warehouse join an event's sales, budget and operations, and what lets Lens learn from them.
 </Callout>
 
+</TabPanel>
+
+<TabPanel id="architecture">
+
 ## How it's built
 
 <FlowDiagram client:visible {...osArchitecture} />
 
 The frontend and the NestJS backend are separate apps, each on its own Azure App Service. Most services live inside the backend. Two are deployed on their own: **Helios**, a FastAPI service I designed to route every ML and AI request, pull the right data from the warehouse, call the models, and condense their answers into one response; and **Audience Collab**, a survey app I conceptualized and designed so fans can answer the group's strategic questions in a format that's easier to fill out, gets more responses, and produces standardized data the warehouse can use directly.
 
-<h2 id="lens">BeatHub Lens <StatusBadge status="Live" /></h2>
+</TabPanel>
+
+<TabPanel id="lens">
+
+<h2>BeatHub Lens <StatusBadge status="Live" /></h2>
 
 *BeatHub Lens forecasts ticket sales with 13% MAPE 30 to 120 days before an event.*
 
+<div class="split wide">
+
+<div class="split-col">
+
 <LensCurveChart />
+
+</div>
+
+<div class="split-col">
 
 In two clicks, Lens forecasts an event's ticket sales, average ticket price (and so revenue) and a sales curve for each seating section, for a simulated event or one already on sale. For events on sale, it compares a baseline curve with one adjusted for sales so far, and GPT-4.1 mini explains the gap as recommended actions.
 
@@ -98,11 +151,27 @@ The model is CatBoost, chosen because it handles temporal structure and categori
   condition="~10 events held out after June 2026, trained on all earlier events, averaged over forecasts made 120 to 30 days before each event. Error is lower on simulations than on events already on sale."
 />
 
+</div>
+
+</div>
+
+<div class="split wide">
+
+<div class="split-col">
+
 <MoratBars />
+
+</div>
+
+<div class="split-col">
 
 I directed the Center for Data Excellence's data science team on Lens: I mapped features, sources and preprocessing, reviewed model-selection proposals, and supervised implementation, tuning and deployment.
 
 **Its limit:** Lens only works for concerts. Theater, festivals and sports each need their own model. That's the domain-shift problem my [ALPR experiment](/projects/alpr) studies in a cleaner setting.
+
+</div>
+
+</div>
 
 <Roadmap
   items={[
@@ -113,7 +182,11 @@ I directed the Center for Data Excellence's data science team on Lens: I mapped 
   ]}
 />
 
-<h2 id="facepass">FacePass <StatusBadge status="Pilot" /></h2>
+</TabPanel>
+
+<TabPanel id="facepass">
+
+<h2>FacePass <StatusBadge status="Pilot" /></h2>
 
 *Tuboleta FacePass lets fans enter venues with their face instead of a ticket. I designed the integrations behind it and the BeatHub OS module that monitors it: three pilots, 1,000+ fans, under 3 seconds per entry. The one part I could not open was the vendor's facial recognition model, so my next step is building my own.*
 
@@ -129,11 +202,19 @@ I directed the Center for Data Excellence's data science team on Lens: I mapped 
 
 <FlowDiagram client:visible {...facepassFlow} />
 
+<div class="split wide">
+
+<div class="split-col">
+
 <Callout title="Why match on the device?">
   Cloud recognition services charge per validation, and stadium connectivity is unreliable. Matching on the gate device (step 5) removed both problems.
 </Callout>
 
 <EntryTimeBars />
+
+</div>
+
+<div class="split-col">
 
 We ran three pilots in stadiums in Bogotá, Cali and Ibagué between September and October 2026. FacePass is opt-in, regular ticket access is always available, and it complies with Colombian data-protection law. Read errors fell from about 5% to 1–2% across the pilots, but recognition still fails in darkness and with hats or scarves. With a vendor's black-box model, I could see those failures but not fix them.
 
@@ -145,21 +226,49 @@ We ran three pilots in stadiums in Bogotá, Cali and Ibagué between September a
   ]}
 />
 
-<h2 id="beathub-ai">BeatHub AI <StatusBadge status="Beta" /></h2>
+</div>
+
+</div>
+
+</TabPanel>
+
+<TabPanel id="beathub-ai">
+
+<h2>BeatHub AI <StatusBadge status="Beta" /></h2>
 
 A multi-agent decision assistant inside BeatHub OS. I lead its design and development. The question it exposed is the second one I want to study.
 
-<FlowDiagram {...aiBefore} />
+<div class="split wide">
 
-<FlowDiagram client:visible {...aiAfter} />
+<div class="split-col">
+
+<AiBeforeMesh />
+
+</div>
+
+<div class="split-col">
 
 Our first architecture let the agents collaborate freely, but its answers weren't consistent enough. So in November 2026 we replaced collaboration with coded handoffs. An input agent turns the question into a standard plan, a coded orchestrator runs each step, and an output agent analyzes the results and lays out the answer. Answers became consistent and controllable. We sacrificed scalability for reliability: every new business area means more code between the agents.
 
 It runs on GPT-5.1 and is in a controlled beta with the data team, with no usage numbers yet.
 
+</div>
+
+</div>
+
+<FlowDiagram client:visible {...aiAfter} />
+
+<div class="split wide">
+
+<div class="split-col">
+
 <Callout tone="accent">
   **The question I want to study:** can agents learn to coordinate and check each other's work, so reliability lives inside the system rather than in code around it?
 </Callout>
+
+</div>
+
+<div class="split-col">
 
 <Roadmap
   items={[
@@ -170,9 +279,25 @@ It runs on GPT-5.1 and is in a controlled beta with the data team, with no usage
   ]}
 />
 
-<h2 id="bidsheets">Bidsheets <StatusBadge status="Live" /></h2>
+</div>
+
+</div>
+
+</TabPanel>
+
+<TabPanel id="bidsheets">
+
+<h2>Bidsheets <StatusBadge status="Live" /></h2>
+
+<div class="split wide">
+
+<div class="split-col">
 
 Bidsheets replaced the Excel budget. Each event's business model is built on standardized data for artists, venues and costs, in sections designed to keep manual input, and the errors that come with it, to a minimum. The summary is an executive dashboard of the event's KPIs, income and expenses, where budgets are approved and profit can be simulated. Once the event is running, its actual execution syncs from the finance system through the warehouse, so the budget is compared against reality in real time.
+
+</div>
+
+<div class="split-col">
 
 <Roadmap
   items={[
@@ -182,11 +307,23 @@ Bidsheets replaced the Excel budget. Each event's business model is built on sta
   ]}
 />
 
+</div>
+
+</div>
+
+</TabPanel>
+
+<TabPanel id="behind">
+
 ## Behind the platform
 
 <h3 id="genesis">Project Genesis <StatusBadge status="In progress" /></h3>
 
 <GenesisMedallion />
+
+<div class="split wide">
+
+<div class="split-col">
 
 I direct the ground-up rebuild of the group's data warehouse, migrating from Azure to AWS for real-time, reliable data that covers every company. We kicked off in July 2026. I make the final design decisions, defined and approved the standards (best practices, security, retention), and manage a five-person outside engineering team. We're integrating the first real-time sources.
 
@@ -198,6 +335,10 @@ I direct the ground-up rebuild of the group's data warehouse, migrating from Azu
   ]}
 />
 
+</div>
+
+<div class="split-col">
+
 <h3 id="cashless">Cashless and access-control business line <StatusBadge status="Live" /></h3>
 
 I structured a joint venture with a Spanish technology group for cashless payments, staff credentials and access control. It grew from about 12 events in 2025 to more than 50 in 2026, run by a 3-person product team from two operating bases that serve events across Colombia.
@@ -206,6 +347,14 @@ I structured a joint venture with a Spanish technology group for cashless paymen
 
 - **Business automation:** flows that create purchase orders from Slack forms with approvals, and onboard promoters through compliance checks into the ERP.
 - **Praxis:** a computer-vision-related data partnership with a US robotics company, in contract negotiation.
+
+</div>
+
+</div>
+
+</TabPanel>
+
+<TabPanel id="roadmap">
 
 ## Platform roadmap
 
@@ -232,3 +381,7 @@ I structured a joint venture with a Spanish technology group for cashless paymen
 ## What I'd do next
 
 Two things would change BeatHub OS the most, and neither is a new module: models that work across event types without being rebuilt, and agents that stay reliable without hand-written code between them. Those are the two questions I want to go deep on.
+
+</TabPanel>
+
+</Tabs>
